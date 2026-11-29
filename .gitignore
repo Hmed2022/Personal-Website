@@ -27,3 +27,6 @@ dist-ssr
 .env
 src/MyProjects/TnMosq/Data/osm_cache/
 src/MyProjects/TnMosq/Data/*.osm.pbf
+src/MyProjects/TnMosq/Data/serpapi_cache/
+src/MyProjects/TnMosq/Data/tn_raw_google.csv
+src/MyProjects/TnMosq/Data/tn_mosques_with_google.csv

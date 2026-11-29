@@ -112,9 +112,16 @@
   }
 
   let tpEl;
+  // space above the title (site menu, page margin), at most 140px. Measured again once the page has settled:
+  // on the first frame the site menu or the loading screen can still be above it, which made the portraits too small.
+  const measureTop = () => { if (tpEl) topOffset = Math.min(140, Math.max(0, tpEl.getBoundingClientRect().top + window.scrollY)); };
   onMount(() => {
-    // space above the title when the page first opens (site menu, page margin), at most 140px
-    topOffset = Math.min(140, Math.max(0, tpEl.getBoundingClientRect().top + window.scrollY));
+    measureTop();
+    requestAnimationFrame(() => requestAnimationFrame(measureTop));
+    const late = [setTimeout(measureTop, 300), setTimeout(measureTop, 1200)];
+    document.fonts?.ready.then(measureTop);
+    window.addEventListener('load', measureTop);
+    window.addEventListener('resize', measureTop);
     // alpha maps from the drawn portraits (same size as the real ones)
     FACES.forEach((f, i) => {
       const img = new Image();
@@ -130,6 +137,7 @@
       new Image().src = src(f.k + '-r');          // preload the real faces so the reveal is instant
     });
 
+    return () => { late.forEach(clearTimeout); window.removeEventListener('load', measureTop); window.removeEventListener('resize', measureTop); };
   });
 </script>
 
