@@ -1,12 +1,12 @@
-// Language for the Tunisian banknotes piece: 'en' or 'ar'. Remembered between visits.
+// Language for the Tunisian banknotes piece: 'en' or 'ar' (Tunisian Arabic, Derja). Remembered between visits.
 //   import { lang, t, isAr } from '../i18n.js'   ->  {$t('key')}   {$t('key', { n: 3 })}   {#if $isAr}
 // Strings live in strings.js as { key: { en, ar } }; {name} placeholders are filled from vars.
 import { writable, derived } from 'svelte/store';
 import STRINGS from './strings.js';
 
 const KEY = 'tuninfo-lang';
-// Arabic is switched off for now: the piece is English only (set to true to bring the switch back)
-export const AR_ENABLED = false;
+// The Arabic side is Tunisian Derja, not MSA (set to false to hide the switch and go back to English only)
+export const AR_ENABLED = true;
 function initial() {
 	if (!AR_ENABLED) return 'en';
 	try {
@@ -21,6 +21,8 @@ lang.subscribe((l) => { try { localStorage.setItem(KEY, l); } catch (e) { /* ign
 
 export const isAr = derived(lang, (l) => l === 'ar');
 export const dir = derived(lang, (l) => (l === 'ar' ? 'rtl' : 'ltr'));
+// value for lang="" attributes: Arabic as spoken in Tunisia
+export const htmlLang = derived(lang, (l) => (l === 'ar' ? 'ar-TN' : 'en'));
 
 function fill(s, vars) {
 	return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m)) : s;
@@ -33,19 +35,31 @@ export const t = derived(lang, (l) => (key, vars) => {
 // pick between two values: $pick(english, arabic)
 export const pick = derived(lang, (l) => (en, ar) => (l === 'ar' && ar != null && ar !== '' ? ar : en));
 
-// "5 dinars" / "5 دنانير" with the right Arabic number agreement
+// "5 dinars" / "5 دينارات", the way it's said in Tunisia
 export function dinarsText(v, l) {
 	const n = +v;
 	if (l === 'ar') {
-		if (n === 0.5) return 'نصف دينار';
-		if (n === 1) return 'دينار واحد';
-		if (n === 2) return 'ديناران';
-		if (n >= 3 && n <= 10) return `${n} دنانير`;
-		return `${n} دينارًا`;
+		if (n === 0.5) return 'نص دينار';
+		if (n === 1) return 'دينار';
+		if (n === 2) return 'زوز دينارات';
+		if (n >= 3 && n <= 10) return `${n} دينارات`;
+		return `${n} دينار`;
 	}
 	if (n === 0.5) return '½ dinar';
 	return `${n} ${n === 1 ? 'dinar' : 'dinars'}`;
 }
 export const money = derived(lang, (l) => (v) => dinarsText(v, l));
+// "2 years" / "عامين", the way it's said in Tunisia
+export function yearsText(v, l) {
+	const n = +v;
+	if (l === 'ar') {
+		if (n === 1) return 'عام';
+		if (n === 2) return 'عامين';
+		if (Number.isInteger(n) && n >= 3 && n <= 10) return `${n} سنين`;
+		return `${n} عام`;
+	}
+	return `${n} ${n === 1 ? 'year' : 'years'}`;
+}
+export const yrs = derived(lang, (l) => (v) => yearsText(v, l));
 // short value label: "½ DT" / "½ د.ت"
 export const dtLabel = derived(lang, (l) => (v) => `${+v === 0.5 ? '½' : v} ${l === 'ar' ? 'د.ت' : 'DT'}`);

@@ -4,7 +4,7 @@
 	// Data/tnAtlas.json is only downloaded when the atlas comes near the screen.
 	import { onMount, onDestroy, tick } from 'svelte';
 	import { Mosaic, rgb } from '../mosaic.js';
-	import { buildGrid } from '../countMap.js';
+	import { buildGrid, BOUNDS } from '../countMap.js';
 	import SatPhoto from './SatPhoto.svelte';
 	import MosqueDrawing from './MosqueDrawing.svelte';
 
@@ -19,6 +19,7 @@
 	let cellOf = [];
 	let byCell = new Map();
 	let query = '';
+	let searchHits = []; // every matching mosque (results shows the first 40)
 	let results = [];
 	let matched = new Set(); // matching cells while searching
 	let selected = -1; // row index
@@ -63,19 +64,122 @@
 		return shade(i, grid.border[i] ? BORDER : LAND, 0.05);
 	}
 
-	function build() {
+	// ---- zoom: the map always has the same number of tiles; zooming in shows a smaller area on them
+	const HOME = { lon: (BOUNDS.minLon + BOUNDS.maxLon) / 2, lat: (BOUNDS.minLat + BOUNDS.maxLat) / 2, scale: 1 };
+	const MAX_SCALE = 32;
+	// #/tnMosq?at=36.80,10.17,8 opens the atlas zoomed in on that point (lat, lon, zoom)
+	const at = (new URLSearchParams(location.hash.split('?')[1] || '').get('at') || '').split(',').map(Number);
+	let view = at.length === 3 && at.every(Number.isFinite) ? clampView({ lat: at[0], lon: at[1], scale: at[2] }) : { ...HOME };
+	$: zoomed = view.scale > 1;
+
+	// keep the view over Tunisia
+	function clampView(v) {
+		const scale = Math.min(MAX_SCALE, Math.max(1, v.scale));
+		if (scale === 1) return { ...HOME };
+		const pad = 0.5 / scale;
+		return {
+			scale,
+			lon: Math.min(BOUNDS.maxLon + pad, Math.max(BOUNDS.minLon - pad, v.lon)),
+			lat: Math.min(BOUNDS.maxLat + pad, Math.max(BOUNDS.minLat - pad, v.lat))
+		};
+	}
+
+	// animate: flip the tiles that change (buttons, double-click); off while dragging
+	function build(animate = false) {
 		if (!data || !mosaic || !mapW) return;
 		const rows = small ? 110 : 150;
-		grid = buildGrid(rows);
-		tile = Math.max(2, Math.floor(Math.min(mapW / grid.cols, (window.innerHeight * 0.82) / grid.rows)));
+		// a landscape window as wide as the section: zoomed in, the extra width shows more of the map
+		const maxH = window.innerHeight * (small ? 0.62 : 0.8);
+		const wide = Math.max(10, Math.floor((rows * mapW) / maxH));
+		grid = buildGrid(rows, view, wide);
+		const t = Math.max(2, Math.floor(Math.min(mapW / grid.cols, maxH / grid.rows)));
 		cellOf = data.rows.map((m) => grid.cellOf(m[F.lon], m[F.lat]));
 		byCell = new Map();
 		cellOf.forEach((cell, k) => {
+			if (cell < 0) return;
 			if (!byCell.has(cell)) byCell.set(cell, []);
 			byCell.get(cell).push(k);
 		});
-		mosaic.resize(grid.cols, grid.rows, tile);
-		mosaic.paint(colorAt);
+		if (query) matched = new Set(searchHits.map((k) => cellOf[k]).filter((c) => c >= 0));
+		if (animate && mosaic.cols === grid.cols && mosaic.rows === grid.rows && t === tile && !reduced) {
+			mosaic.flipTo(colorAt, () => Math.random() * 300, performance.now(), 360);
+			mosaic.kick();
+		} else {
+			tile = t;
+			mosaic.resize(grid.cols, grid.rows, tile);
+			mosaic.paint(colorAt);
+		}
+	}
+
+	function zoomTo(scale, lon = view.lon, lat = view.lat) {
+		view = clampView({ scale, lon, lat });
+		build(true);
+	}
+	const zoomIn = () => zoomTo(view.scale * 2);
+	const zoomOut = () => zoomTo(view.scale / 2);
+	const zoomHome = () => zoomTo(1);
+
+	// double-click: zoom in, keeping the clicked point under the pointer
+	function onDblClick(e) {
+		if (!grid) return;
+		const i = mosaic.tileAt(e.clientX, e.clientY);
+		if (i < 0) return;
+		const [lon, lat] = grid.centreOf(i);
+		const f = 0.5; // after doubling, the clicked point moves halfway to the centre
+		zoomTo(view.scale * 2, view.lon + (lon - view.lon) * f, view.lat + (lat - view.lat) * f);
+	}
+
+	// drag to move around when zoomed in
+	let drag = null, raf = 0;
+	// Ctrl (or ⌘) + drag moves the map; a plain press stays a click, so mosques can be selected
+	let panKey = false;
+	const keys = (e) => (panKey = e.ctrlKey || e.metaKey);
+	function onDown(e) {
+		// phones have no Ctrl key: there a finger drag moves the map (a tap still selects)
+		if (!grid || view.scale === 1 || !(e.ctrlKey || e.metaKey || e.pointerType === 'touch')) return;
+		e.preventDefault();
+		drag = { x: e.clientX, y: e.clientY, lon: view.lon, lat: view.lat, moved: false };
+		canvas.setPointerCapture(e.pointerId);
+	}
+	// hover: a tooltip with the names of the mosques on the tile under the pointer
+	let tip = null; // { x, y, names, more }
+	function hover(e) {
+		if (drag || !mosaic || e.pointerType === 'touch') { tip = null; return; }
+		const i = mosaic.tileAt(e.clientX, e.clientY);
+		const list = byCell.get(i);
+		if (!list) { tip = null; return; }
+		const box = mapBox.getBoundingClientRect();
+		tip = {
+			x: e.clientX - box.left,
+			y: e.clientY - box.top,
+			left: e.clientX - box.left > box.width * 0.6, // flip to the left near the right edge
+			names: list.slice(0, 6).map((k) => title(data.rows[k])),
+			more: Math.max(0, list.length - 6),
+			n: list.length
+		};
+	}
+	function onMove(e) {
+		hover(e);
+		if (!drag) return;
+		const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+		if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+		if (!drag.moved) return;
+		const tilesX = dx / tile, tilesY = dy / tile;
+		view = clampView({ scale: view.scale, lon: drag.lon - (tilesX * grid.unit) / grid.K, lat: drag.lat + tilesY * grid.unit });
+		cancelAnimationFrame(raf);
+		raf = requestAnimationFrame(() => build(false));
+	}
+	function onUp(e) {
+		if (drag && drag.moved) e.__dragged = true;
+		dragJustEnded = !!(drag && drag.moved);
+		drag = null;
+	}
+	let dragJustEnded = false;
+
+	// a mosque picked from the list or the gallery: zoom in on it
+	function focusOn(k) {
+		const m = data.rows[k];
+		zoomTo(Math.max(view.scale, 8), m[F.lon], m[F.lat]);
 	}
 
 	function refresh() {
@@ -86,10 +190,11 @@
 
 	function runSearch() {
 		const q = norm(query.trim());
-		if (!q) { results = []; matched = new Set(); refresh(); return; }
+		if (!q) { results = []; searchHits = []; matched = new Set(); refresh(); return; }
 		const hits = [];
 		for (let k = 0; k < index.length; k++) if (index[k].includes(q)) hits.push(k);
-		matched = new Set(hits.map((k) => cellOf[k]));
+		searchHits = hits;
+		matched = new Set(hits.map((k) => cellOf[k]).filter((c) => c >= 0));
 		results = hits.slice(0, 40);
 		refresh();
 	}
@@ -105,6 +210,7 @@
 
 	function onMapClick(e) {
 		if (!mosaic) return;
+		if (dragJustEnded) { dragJustEnded = false; return; } // the end of a drag isn't a click
 		const i = mosaic.tileAt(e.clientX, e.clientY);
 		const list = byCell.get(i);
 		if (!list) return;
@@ -133,11 +239,13 @@
 	}
 
 	onMount(() => {
+		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '800px' });
 		io.observe(wrap);
 	});
 	onDestroy(() => { if (io) io.disconnect(); clearInterval(timer); clearTimeout(qTimer); if (mosaic) mosaic.destroy(); });
 
+	let reduced = false;
 	let lastW = 0;
 	$: if (mosaic && Math.abs(mapW - lastW) > 24) { lastW = mapW; build(); }
 
@@ -151,13 +259,15 @@
 	const turn = (d) => (d === null ? '' : Math.abs(d) < 0.5 ? 'faces Mecca almost exactly' : `${Math.abs(d)}° ${d > 0 ? 'clockwise' : 'anticlockwise'} from Mecca`);
 </script>
 
+<svelte:window on:keydown={keys} on:keyup={keys} on:blur={() => (panKey = false)} />
+
 <div bind:this={wrap}>
 {#if data && data.featured && data.featured.length}
 	<h3 class="sub">The famous and the giants</h3>
 	<p class="note">In tiles, like the opening scene. Click one to open its card on the map below.</p>
 	<div class="featured">
 		{#each data.featured as f}
-			<button type="button" class="feat" class:on={selected === f.i} on:click={() => { pick(f.i); results = [f.i]; mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+			<button type="button" class="feat" class:on={selected === f.i} on:click={() => { selected = f.i; results = [f.i]; focusOn(f.i); mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
 				<MosqueDrawing art={f.art} area={data.rows[f.i][F.area]} seed={f.i + 1} tile={small ? 2.5 : 3} />
 				<span class="fk">{f.kind === 'famous' ? 'Famous' : 'Largest'}</span>
 				<bdi class="fn" lang={/[\u0600-\u06ff]/.test(f.kind === 'famous' ? f.why : title(data.rows[f.i])) ? 'ar' : null}>{f.kind === 'famous' ? f.why : title(data.rows[f.i])}</bdi>
@@ -175,7 +285,35 @@
 			<p class="msg">Loading the atlas…</p>
 		{/if}
 		<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
-		<canvas bind:this={canvas} on:click={onMapClick} aria-label="Map of mosques in Tunisia. Click a tile to see the mosques on it." role="img" />
+		<canvas
+			bind:this={canvas}
+			class:zoomed
+			class:pan={zoomed && panKey}
+			on:click={onMapClick}
+			on:dblclick|preventDefault={onDblClick}
+			on:pointerdown={onDown}
+			on:pointermove={onMove}
+			on:pointerup={onUp}
+			on:pointercancel={onUp}
+			on:pointerleave={() => (tip = null)}
+			on:contextmenu={(e) => (e.ctrlKey || drag) && e.preventDefault()}
+			aria-label="Map of mosques in Tunisia. Click a tile to see the mosques on it; double-click or use the buttons to zoom."
+		/>
+		{#if tip}
+			<div class="tip" class:left={tip.left} style="left:{tip.x}px; top:{tip.y}px" aria-hidden="true">
+				{#if tip.n > 1}<span class="tn">{tip.n} mosques</span>{/if}
+				{#each tip.names as nm}<bdi lang={/[\u0600-\u06ff]/.test(nm) ? 'ar' : null}>{nm}</bdi>{/each}
+				{#if tip.more}<span class="tn">+ {tip.more} more · zoom in</span>{/if}
+			</div>
+		{/if}
+		{#if data}
+			<div class="zoom" role="group" aria-label="Zoom">
+				<button type="button" on:click={zoomIn} disabled={view.scale >= MAX_SCALE} aria-label="Zoom in">+</button>
+				<button type="button" on:click={zoomOut} disabled={view.scale <= 1} aria-label="Zoom out">−</button>
+				<button type="button" on:click={zoomHome} disabled={view.scale <= 1} aria-label="Show all of Tunisia">⤢</button>
+			</div>
+			<p class="scale">{view.scale > 1 ? `×${view.scale} · each tile ≈ ${grid && grid.km < 1 ? Math.round(grid.km * 1000) + ' m' : (grid ? grid.km.toFixed(1) : '') + ' km'}` : 'Double-click or use + to zoom in.'}{view.scale > 1 ? ' · Hold Ctrl (⌘ on Mac) and drag to move around.' : ''}</p>
+		{/if}
 	</div>
 
 	<div class="side">
@@ -185,7 +323,7 @@
 		</label>
 		{#if data}
 			<p class="hint">
-				{#if query && results.length}{fmt(matched.size ? [...matched].reduce((s, c) => s + byCell.get(c).length, 0) : 0)} matches, on the gold tiles.
+				{#if query && results.length}{fmt(searchHits.length)} matches, on the gold tiles.
 				{:else if query}No mosque matches “{query}”.
 				{:else}{fmt(data.rows.length)} mosques. Click any blue tile, or search.{/if}
 			</p>
@@ -194,7 +332,7 @@
 		{#if results.length}
 			<ul class="results">
 				{#each results as k}
-					<li><button type="button" class:on={k === selected} on:click={() => pick(k)}>
+					<li><button type="button" class:on={k === selected} on:click={() => { selected = k; focusOn(k); }}>
 						<span class="rn" lang={/[؀-ۿ]/.test(title(data.rows[k])) ? 'ar' : null}>{title(data.rows[k])}</span>
 						<span class="rg">{data.govs[data.rows[k][F.gov]] || ''}</span>
 					</button></li>
@@ -230,9 +368,39 @@
 </div>
 
 <style>
-	.atlas { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; margin: 28px 0 0; align-items: start; }
-	.atlas.small { grid-template-columns: 1fr; }
+	.atlas { display: grid; grid-template-columns: 1fr; gap: 22px; margin: 28px 0 0; align-items: start; }
+	/* under the full-width map: search and results on the left, the mosque's card on the right */
+	.atlas:not(.small) .side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; align-items: start; }
+	.atlas:not(.small) .side > .card { grid-column: 2; grid-row: 1 / span 4; }
 	.mapcol { position: relative; min-height: 200px; }
+	.tip {
+		position: absolute;
+		transform: translate(14px, -50%);
+		display: flex; flex-direction: column; gap: 2px;
+		max-width: 260px;
+		padding: 7px 10px;
+		background: #13306a;
+		color: #f6f1e7;
+		font-size: 0.85rem;
+		line-height: 1.3;
+		text-align: left;
+		box-shadow: 3px 3px 0 #0a1630;
+		pointer-events: none;
+		z-index: 3;
+	}
+	.tip.left { transform: translate(calc(-100% - 14px), -50%); }
+	.tip bdi[lang='ar'] { font-family: 'Amiri', serif; font-size: 1.05rem; }
+	.tn { font-size: 0.72rem; color: #e8b13e; text-transform: uppercase; letter-spacing: 0.08em; }
+	canvas.pan { cursor: grab; touch-action: none; }
+	canvas.pan:active { cursor: grabbing; }
+	.zoom { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+	.zoom button {
+		width: 34px; height: 34px; font: inherit; font-size: 1.2rem; line-height: 1; font-weight: 600;
+		background: #fffaf0; color: #13306a; border: 2px solid #13306a; box-shadow: 2px 2px 0 #13306a; cursor: pointer;
+	}
+	.zoom button:disabled { opacity: 0.35; cursor: default; }
+	.zoom button:focus-visible { outline: 2px solid #e8b13e; outline-offset: 2px; }
+	.scale { margin: 6px 0 0; font-size: 0.8rem; color: #5d6780; text-align: center; }
 	canvas { display: block; margin: 0 auto; cursor: pointer; }
 	.msg { color: #5d6780; font-size: 0.9rem; }
 	.side { display: flex; flex-direction: column; gap: 12px; text-align: left; }

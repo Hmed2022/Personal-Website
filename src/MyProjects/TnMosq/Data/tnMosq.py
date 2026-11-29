@@ -31,7 +31,7 @@ from difflib import SequenceMatcher
 os.chdir(os.path.dirname(os.path.abspath(__file__)))   # outputs go next to this file
 
 REQUIRED = {"requests": "requests", "pandas": "pandas", "shapely": "shapely",
-            "pyproj": "pyproj", "scipy": "scipy", "tqdm": "tqdm", "duckdb": "duckdb"}
+            "pyproj": "pyproj", "scipy": "scipy", "tqdm": "tqdm", "duckdb": "duckdb", "osmium": "osmium"}
 missing = []
 for mod, pkg in REQUIRED.items():
     try:
@@ -56,6 +56,13 @@ from tqdm import tqdm
 # Settings
 # ============================================================================
 USE_OSM = True
+# OpenStreetMap comes from Geofabrik's daily download of Tunisia (one ~85 MB file, read locally in a
+# minute or two). The public Overpass servers are too overloaded to fetch the whole country reliably;
+# set this to False to go back to Overpass (fetch_osm_tiled).
+OSM_FROM_EXTRACT = True
+GEOFABRIK_URL = "https://download.geofabrik.de/africa/tunisia-latest.osm.pbf"
+OSM_EXTRACT = "tunisia-latest.osm.pbf"
+OSM_EXTRACT_MAX_AGE_DAYS = 7  # download a fresh copy when the local one is older than this
 USE_OVERTURE = True
 USE_FOURSQUARE = True          # skipped with a message if the bucket isn't reachable
 OVERTURE_MIN_CONFIDENCE = 0.3  # Overture gives each place a 0-1 confidence score
@@ -178,6 +185,99 @@ def _fetch_square(query, b, label):
     els = data.get("elements", [])
     json.dump(els, open(path, "w", encoding="utf-8"))
     return els
+
+
+OSM_NAME_RX = re.compile(r"(^| )(ال)?(جامع|مسجد)( |$)|mosqu|masj|d?j[ae]m[aâ]a", re.I)
+
+
+def _wants(tags):
+    """Same selection as the Overpass queries; classify_osm() then filters more finely."""
+    if tags.get("building") == "mosque" or (tags.get("amenity") == "place_of_worship" and tags.get("religion") == "muslim"):
+        return True
+    if tags.get("amenity") == "place_of_worship" and not tags.get("religion"):
+        return True
+    n = tags.get("name")
+    if n and OSM_NAME_RX.search(n):
+        bad = ("highway", "shop", "place", "railway", "public_transport")
+        return not any(k in tags for k in bad) and tags.get("amenity") != "school"
+    return False
+
+
+def download_extract():
+    fresh = os.path.exists(OSM_EXTRACT) and (time.time() - os.path.getmtime(OSM_EXTRACT)) < OSM_EXTRACT_MAX_AGE_DAYS * 86400
+    if fresh:
+        tqdm.write(f"  using {OSM_EXTRACT} ({time.strftime('%d %b %Y', time.localtime(os.path.getmtime(OSM_EXTRACT)))})")
+        return
+    r = requests.get(GEOFABRIK_URL, headers=UA, stream=True, timeout=120)
+    r.raise_for_status()
+    total = int(r.headers.get("Content-Length", 0)) or None
+    tmp = OSM_EXTRACT + ".part"
+    with open(tmp, "wb") as fh, tqdm(total=total, unit="B", unit_scale=True, desc="Downloading Tunisia from Geofabrik") as bar:
+        for chunk in r.iter_content(chunk_size=1 << 20):
+            fh.write(chunk)
+            bar.update(len(chunk))
+    os.replace(tmp, OSM_EXTRACT)
+
+
+def fetch_osm_extract():
+    """Read the Geofabrik file and return Overpass-style elements (with geometry), so parse_osm() works unchanged."""
+    import osmium
+    download_extract()
+    tg = lambda o: {t.k: t.v for t in o.tags}
+
+    # pass 1: matching relations, and the ways they are made of
+    class Rels(osmium.SimpleHandler):
+        def __init__(self):
+            super().__init__(); self.rels = []; self.member_ways = set()
+        def relation(self, r):
+            t = tg(r)
+            if _wants(t) and t.get("type") in ("multipolygon", None, "building"):
+                mem = [{"type": {"w": "way", "n": "node", "r": "relation"}[m.type], "ref": m.ref, "role": m.role} for m in r.members]
+                self.rels.append({"type": "relation", "id": r.id, "tags": t, "members": mem})
+                self.member_ways.update(m["ref"] for m in mem if m["type"] == "way")
+
+    rh = Rels()
+    with tqdm(desc="Reading relations", bar_format="{desc}: {elapsed}") as bar:
+        rh.apply_file(OSM_EXTRACT)
+        bar.refresh()
+
+    # pass 2: matching nodes and ways (with node locations), plus the relations' member ways
+    class Main(osmium.SimpleHandler):
+        def __init__(self):
+            super().__init__(); self.out = []; self.geoms = {}
+        def node(self, n):
+            if n.tags and _wants(tg(n)) and n.location.valid():
+                self.out.append({"type": "node", "id": n.id, "lat": n.location.lat, "lon": n.location.lon, "tags": tg(n)})
+        def way(self, w):
+            want = bool(w.tags) and _wants(tg(w))
+            if not want and w.id not in rh.member_ways:
+                return
+            try:
+                geom = [{"lat": nd.location.lat, "lon": nd.location.lon} for nd in w.nodes if nd.location.valid()]
+            except osmium.InvalidLocationError:
+                geom = []
+            if w.id in rh.member_ways:
+                self.geoms[w.id] = geom
+            if want and geom:
+                lats = [g["lat"] for g in geom]; lons = [g["lon"] for g in geom]
+                self.out.append({"type": "way", "id": w.id, "tags": tg(w), "geometry": geom,
+                                 "bounds": {"minlat": min(lats), "maxlat": max(lats), "minlon": min(lons), "maxlon": max(lons)}})
+
+    mh = Main()
+    with tqdm(desc="Reading nodes and ways", bar_format="{desc}: {elapsed}") as bar:
+        mh.apply_file(OSM_EXTRACT, locations=True)
+        bar.refresh()
+    for rel in rh.rels:
+        for m in rel["members"]:
+            if m["type"] == "way":
+                m["geometry"] = mh.geoms.get(m["ref"], [])
+        pts = [g for m in rel["members"] for g in m.get("geometry", [])]
+        if pts:
+            rel["bounds"] = {"minlat": min(g["lat"] for g in pts), "maxlat": max(g["lat"] for g in pts),
+                             "minlon": min(g["lon"] for g in pts), "maxlon": max(g["lon"] for g in pts)}
+        mh.out.append(rel)
+    tqdm.write(f"  extract: {len(mh.out)} candidate elements")
+    return {"elements": mh.out}
 
 
 def fetch_osm_tiled(govs):
@@ -321,7 +421,11 @@ EXCLUDE_TAGS = {"highway", "shop", "office", "tourism", "place", "landuse", "rai
 
 def classify_osm(t):
     """How did this OSM element get in? Returns None if it's probably not a mosque."""
-    if t.get("religion") == "muslim" or t.get("building") == "mosque":
+    # religion=muslim alone also marks cemeteries, Quranic schools, tombs and shops: it only counts
+    # on a place of worship or a mosque building
+    if t.get("landuse") == "cemetery" or t.get("amenity") in ("grave_yard", "school", "college") or t.get("historic") == "tomb":
+        return None
+    if t.get("building") == "mosque" or (t.get("amenity") == "place_of_worship" and t.get("religion") == "muslim"):
         return "tag"
     if t.get("amenity") == "place_of_worship":
         if t.get("religion"):          # christian / jewish
@@ -544,9 +648,12 @@ def fetch_overture(path=None):
     if "df" not in out:
         raise RuntimeError("Overture query failed (see error above)")
     raw = out["df"]
+    # DuckDB gives pandas NA for missing values, which can't be used in `or` / `if`: turn them into None
+    raw = raw.astype(object).where(raw.notna(), None)
     rows = []
     for r in raw.itertuples(index=False):
-        hier = [str(h).lower() for h in (r.hierarchy if r.hierarchy is not None else [])]
+        hier = r.hierarchy
+        hier = [str(h).lower() for h in hier] if hier is not None and not isinstance(hier, (float, type(pd.NA))) and hasattr(hier, "__iter__") and not isinstance(hier, str) else []
         cat_text = " ".join(hier + [str(r.category or ""), str(r.basic_category or "")]).lower()
         if any(f in cat_text for f in OTHER_FAITHS):
             continue
@@ -800,7 +907,7 @@ def main():
             print(f"  governorate borders unavailable ({e}); using nearest OSM mosque")
     if USE_OSM:
         print("\n[1] OpenStreetMap")
-        osm_df = parse_osm(fetch_osm_tiled(govs))
+        osm_df = parse_osm(fetch_osm_extract() if OSM_FROM_EXTRACT else fetch_osm_tiled(govs))
         if govs:
             osm_df = assign_governorate(osm_df, govs)
         print(f"  osm: {len(osm_df)} records  ({osm_df.match_type.value_counts().to_dict()})")

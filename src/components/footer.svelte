@@ -32,7 +32,8 @@
 <footer class="site-footer" class:default={!Object.keys(theme).length} style={vars}>
   <div class="inner">
     <div class="brand">
-      <span class="me"><SiteLogo inline size={64} bg={t.logoBg} fill={t.logoFill} ink={t.logoInk} /></span>
+      <!-- a project can put its own logo here: <Footer><MyLogo slot="logo" /></Footer> -->
+      <span class="me"><slot name="logo"><SiteLogo inline size={64} bg={t.logoBg} fill={t.logoFill} ink={t.logoInk} /></slot></span>
       <div>
         <p class="name">Ahmed Bendaly</p>
         <p class="tag">Data stories about Tunisia, culture and sport.</p>

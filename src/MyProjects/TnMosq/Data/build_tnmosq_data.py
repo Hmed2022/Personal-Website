@@ -301,7 +301,7 @@ def main():
             c['art'] = art
             picks.append(c)
 
-    find(r'عقبة|okba|oqba|uqba|grande mosqu[ée]e de kairouan|great mosque of kairouan', 'Kairouan, 670', 'kairouan')
+    find(r'عقبة|القيروان الكبير|okba|oqba|uqba|grande mosqu[ée]e de kairouan|great mosque of kairouan|great mosque of kairouan', 'Kairouan, 670', 'kairouan')
     find(r'الزيتونة|zitouna|zaytuna|zitoun', 'Al-Zaytuna, Tunis, c. 698', 'zitouna')
     find(r'مالك بن أنس|مالك بن انس|malik ibn anas|malek ibn anas', 'Malik ibn Anas, Carthage, 2003', 'carthage')
     qibla = {
@@ -336,7 +336,7 @@ def main():
     # featured before the atlas map: famous mosques (when they are in the data) and the largest buildings
     FAMOUS = [
         (r'الزيتونة|zitouna|zaytuna|zitoun', 'Al-Zaytuna, Tunis', 'Tunis', 'zitouna'),
-        (r'عقبة|okba|oqba|uqba|grande mosqu[ée]e de kairouan', 'Great Mosque of Kairouan', 'Kairouan', 'kairouan'),
+        (r'عقبة|القيروان الكبير|okba|oqba|uqba|grande mosqu[ée]e de kairouan|great mosque of kairouan', 'Great Mosque of Kairouan', 'Kairouan', 'kairouan'),
         (r'مالك بن أنس|مالك بن انس|malik ibn anas|malek ibn anas', 'Malik ibn Anas, Carthage', 'Tunis', 'carthage'),
         (r'سيدي محرز|sidi mahrez', 'Sidi Mahrez, Tunis', 'Tunis', 'sidimahrez'),
         (r'حمودة باشا|hammouda pacha', 'Hammouda Pacha, Tunis', 'Tunis', 'hammouda'),
@@ -348,7 +348,9 @@ def main():
     featured, used = [], set()
     text = [' '.join([a[2], a[3]]) for a in atlas]
     gov_names = [g['name'] for g in govs]
-    not_mosque = re.compile(r'(?i)maison|culture|centre|center|[ée]cole|school|librair|biblioth', re.I)
+    not_mosque = re.compile(r'(?i)maison|culture|centre|center|[ée]cole|school|librair|biblioth|souk|march[ée]|kasbah|casbah|ksar|سوق|قصبة|قصر|مقبرة|cimeti', re.I)
+    # a giant needs a real name: not blank, not just the word for mosque
+    bare = re.compile(r'(?i)^\s*(ال)?(جامع|مسجد|mosqu[ée]e?|mosque|masjid)?\s*$')
     for pat, label, gov, art in FAMOUS:
         rx = re.compile(pat, re.I)
         gi = gov_names.index(gov) if gov in gov_names else -2
@@ -360,9 +362,10 @@ def main():
             if k not in used:
                 featured.append({'i': k, 'why': label, 'kind': 'famous', 'art': art})
                 used.add(k)
-    by_area = sorted((k for k, a in enumerate(atlas) if a[5] and a[12] and not not_mosque.search(text[k])), key=lambda k: -atlas[k][5])
+    by_area = sorted((k for k, a in enumerate(atlas) if a[5] and a[12] and not not_mosque.search(text[k])
+                      and not (bare.match(a[2] or '') and bare.match(a[3] or ''))), key=lambda k: -atlas[k][5])
     for k in by_area:
-        if len([x for x in featured if x['kind'] == 'big']) >= 6:
+        if len([x for x in featured if x['kind'] == 'big']) >= 3:
             break
         if k not in used:
             featured.append({'i': k, 'why': f"{atlas[k][5]:,} m²", 'kind': 'big'})

@@ -78,7 +78,7 @@
 	.tick {
 		font-size: 1em;
 		font-weight: 500;
-		font-family: Quicksand, Vazirmatn;
+		font-family: Quicksand, Tajawal;
 	}
 
 	line,

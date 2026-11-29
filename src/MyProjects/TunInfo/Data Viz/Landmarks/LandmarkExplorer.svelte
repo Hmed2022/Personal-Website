@@ -281,10 +281,10 @@
   .lx {
     display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: 2rem;
     max-width: 1100px; margin: 1.5rem auto 3rem; padding: 0 1rem; box-sizing: border-box;
-    font-family: Quicksand, Vazirmatn, sans-serif; color: #3D2A22;
+    font-family: Quicksand, Tajawal, sans-serif; color: #3D2A22;
   }
 
-  .unconf { margin: .1rem 0 .3rem; font: italic 600 .78rem Quicksand, Vazirmatn, sans-serif; color: #B5523B; }
+  .unconf { margin: .1rem 0 .3rem; font: italic 600 .78rem Quicksand, Tajawal, sans-serif; color: #B5523B; }
 
   /* ---- side ---- */
   .side { position: sticky; top: 1rem; align-self: start; text-align: center; }
@@ -299,7 +299,7 @@
   .lx-tip {
     position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; white-space: nowrap;
     display: flex; flex-direction: column; align-items: center; padding: .3rem .65rem; border-radius: 8px;
-    background: #FFFBF1; border: 1.5px solid #C62F2F; box-shadow: 0 4px 12px rgba(74, 46, 37, .2); font-family: Quicksand, Vazirmatn, sans-serif;
+    background: #FFFBF1; border: 1.5px solid #C62F2F; box-shadow: 0 4px 12px rgba(74, 46, 37, .2); font-family: Quicksand, Tajawal, sans-serif;
   }
   .lx-tip b { font: 700 1.15rem/1.1 Caveat, 'Segoe Print', cursive; color: #1E3F5C; }
   .lx-tip span { font-size: .72rem; font-weight: 700; color: #8C4D3F; }
@@ -336,13 +336,13 @@
   /* ---- filters ---- */
   .filters { display: grid; gap: .5rem; margin: 1rem 0 1.1rem; text-align: start; }
   .dd { display: grid; gap: .2rem; text-align: start; }
-  .dd > span:first-child { font: 700 .7rem Quicksand, Vazirmatn, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8C6A5C; }
+  .dd > span:first-child { font: 700 .7rem Quicksand, Tajawal, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8C6A5C; }
   .dd-box { position: relative; display: flex; align-items: center; }
   .dd-box img { position: absolute; left: .55rem; width: 1.1rem; height: 1.1rem; border-radius: 3px; pointer-events: none; }
   .dd-box img + select { padding-left: 2.1rem; }
   .dd select {
     width: 100%; appearance: none; -webkit-appearance: none; cursor: pointer;
-    font: 700 .92rem Quicksand, Vazirmatn, sans-serif; color: var(--tc, #1E5B8C); background: #FFFBF1;
+    font: 700 .92rem Quicksand, Tajawal, sans-serif; color: var(--tc, #1E5B8C); background: #FFFBF1;
     border: 1.5px solid #D9C9B1; border-radius: 10px; padding: .5rem 2rem .5rem .75rem;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238C4D3F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right .7rem center; background-size: .7rem;
@@ -353,7 +353,7 @@
   /* ---- cards ---- */
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }   /* always 3 per row on wide screens */
   .card {
-    position: relative; display: flex; flex-direction: column; padding: 0; text-align: left; cursor: pointer;
+    position: relative; display: flex; flex-direction: column; padding: 0; text-align: start; cursor: pointer;
     background: rgba(140, 77, 63, .05); border: 1px solid rgba(140, 77, 63, .16); border-radius: 12px; overflow: hidden;
     box-shadow: 0 2px 8px rgba(61, 42, 34, .08); font-family: inherit; color: inherit;
     transition: transform .2s, box-shadow .2s;
@@ -372,6 +372,8 @@
   .where { font-size: .8rem; font-weight: 600; color: #8C4D3F; }
   .tag { display: inline-flex; align-items: center; gap: .3rem; margin-top: .2rem; font-size: .72rem; font-weight: 700; color: var(--tc); }
   .tag img { width: .95rem; height: .95rem; border-radius: 3px; background: var(--tc); }
+  /* Arabic: name and city on the right, the category tag on the left */
+  :global([dir="rtl"]) .card .tag { align-self: flex-end; }
 
   .empty { margin-top: 1.2rem; padding: 1.3rem 1.4rem; border-radius: 12px; background: #FBEFF1; border: 1px dashed #E6A9B6; }
   .never { margin: 0; font-weight: 700; color: #9D4F62; }
@@ -383,7 +385,7 @@
   .lb figure { position: relative; margin: 0; width: min(860px, 100%); background: #FFFBF4; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .4); }
   /* fills its frame (same 4:3 as the cards) and crops what doesn't fit, instead of black bars */
   .lb figure > img { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; object-fit: cover; object-position: center; background: #EEE4D6; }
-  .lb figcaption { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: .9rem 1.1rem 1rem; font-family: Quicksand, Vazirmatn, sans-serif; }
+  .lb figcaption { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: .9rem 1.1rem 1rem; font-family: Quicksand, Tajawal, sans-serif; }
   .lb h4 { margin: 0; font-family: 'Acme', Quicksand, sans-serif; font-weight: 400; font-size: 1.35rem; color: #1E3F5C; }
   .lb p { margin: .2rem 0 .3rem; font-size: .88rem; color: #4D6473; }
   .lb p b { color: #8C4D3F; }
@@ -392,7 +394,7 @@
   .lb-nav { position: absolute; top: 35%; z-index: 2; width: 2.6rem; height: 2.6rem; border: none; border-radius: 50%; background: rgba(255, 255, 255, .9); font-size: 1.6rem; line-height: 1; cursor: pointer; }
   .lb-nav.prev { left: .6rem; } .lb-nav.next { right: .6rem; }
   .same-hint { margin: .2rem 0 0; font-size: .78rem; font-style: italic; color: #8C6A5C; }
-  .lb-count { position: absolute; top: .7rem; left: .8rem; padding: .1rem .5rem; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #FFF; font: 700 .75rem Quicksand, Vazirmatn, sans-serif; }
+  .lb-count { position: absolute; top: .7rem; left: .8rem; padding: .1rem .5rem; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #FFF; font: 700 .75rem Quicksand, Tajawal, sans-serif; }
 
   /* ---- phones ---- */
   @media (max-width: 760px) {
@@ -406,7 +408,7 @@
     .map-hover { display: none; }
     .scale { flex-wrap: wrap; }
     /* .gov-select { display: grid; ... }  replaced by the dropdown on the governorate name */
-    .gov-select select { font: 700 1rem Quicksand, Vazirmatn, sans-serif; color: #1E5B8C; background: #FFFFFF; border: 1.5px solid #C8D9DC; border-radius: 8px; padding: .45rem .5rem; }
+    .gov-select select { font: 700 1rem Quicksand, Tajawal, sans-serif; color: #1E5B8C; background: #FFFFFF; border: 1.5px solid #C8D9DC; border-radius: 8px; padding: .45rem .5rem; }
     .g-head h3 { font-size: 1.6rem; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
     .name { font-size: .85rem; }

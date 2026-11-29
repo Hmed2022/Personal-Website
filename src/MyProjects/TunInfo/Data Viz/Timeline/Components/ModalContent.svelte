@@ -86,7 +86,7 @@ function toggleStatus() {
 	} */
 	p, h1{
 		text-align: center;
-		font-family:Quicksand, Vazirmatn;
+		font-family:Quicksand, Tajawal;
 			padding:0;
 			margin:0
 	}

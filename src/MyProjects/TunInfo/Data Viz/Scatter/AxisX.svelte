@@ -33,6 +33,6 @@
   
   <style>
       text {
-          font-family: Quicksand, Vazirmatn
+          font-family: Quicksand, Tajawal
       }
   </style>

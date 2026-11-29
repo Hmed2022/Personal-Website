@@ -19,7 +19,7 @@
 </div>
 
 <style>
-  .src { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 1.4rem; font-family: Quicksand, Vazirmatn, sans-serif; color: #4D5A60; padding: 1.2rem 1.3rem; border-radius: 14px; background: rgba(30, 63, 92, .05); border: 1px solid rgba(30, 63, 92, .12); }
+  .src { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 1.4rem; font-family: Quicksand, Tajawal, sans-serif; color: #4D5A60; padding: 1.2rem 1.3rem; border-radius: 14px; background: rgba(30, 63, 92, .05); border: 1px solid rgba(30, 63, 92, .12); }
   h4 { margin: 0 0 .4rem; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1E3F5C; }
   ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .35rem; }
   li { font-size: .82rem; line-height: 1.5; }

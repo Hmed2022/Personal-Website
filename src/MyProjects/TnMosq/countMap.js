@@ -21,13 +21,21 @@ for (const g of GOVS)
 			if (y > maxLat) maxLat = y;
 		}
 
-// rows: tiles from north to south (including a one-tile margin of sea on each side)
-export function buildGrid(rows) {
+// rows: tiles from north to south (including a one-tile margin of sea on each side).
+// view (optional): { lon, lat, scale } shows a zoomed part of the country on the same number of tiles,
+// centred on lon/lat; scale 1 is the whole country, 2 is twice as close, and so on.
+export const BOUNDS = { minLon, maxLon, minLat, maxLat };
+// wideCols (optional): make the grid this many tiles wide (a landscape window; needs a view)
+export function buildGrid(rows, view = null, wideCols = 0) {
 	const M = 1;
-	const unit = (maxLat - minLat) / (rows - 2 * M); // degrees of latitude per tile
-	const cols = Math.ceil(((maxLon - minLon) * K) / unit) + 2 * M;
-	const px = (lon) => ((lon - minLon) * K) / unit + M;
-	const py = (lat) => (maxLat - lat) / unit + M;
+	const unit0 = (maxLat - minLat) / (rows - 2 * M); // degrees of latitude per tile, whole country
+	const cols = Math.max(wideCols, Math.ceil(((maxLon - minLon) * K) / unit0) + 2 * M);
+	const scale = view ? Math.max(1, view.scale || 1) : 1;
+	const unit = unit0 / scale;
+	const lon0 = view ? view.lon - (cols / 2) * (unit / K) : minLon - M * (unit / K); // west edge
+	const lat0 = view ? view.lat + (rows / 2) * unit : maxLat + M * unit; // north edge
+	const px = (lon) => ((lon - lon0) * K) / unit;
+	const py = (lat) => (lat0 - lat) / unit;
 
 	// paint each governorate in its own colour on a hidden canvas, 4 pixels per tile,
 	// then each tile takes the governorate that covers most of it
@@ -77,9 +85,12 @@ export function buildGrid(rows) {
 			}
 		}
 
+	// the tile a point falls on; when zoomed in, -1 for points outside the view
 	const cellOf = (lon, lat) => {
-		const c = Math.min(cols - 1, Math.max(0, Math.floor(px(lon))));
-		const r = Math.min(rows - 1, Math.max(0, Math.floor(py(lat))));
+		let c = Math.floor(px(lon)), r = Math.floor(py(lat));
+		if (view && (c < 0 || r < 0 || c >= cols || r >= rows)) return -1;
+		c = Math.min(cols - 1, Math.max(0, c));
+		r = Math.min(rows - 1, Math.max(0, r));
 		return r * cols + c;
 	};
 
@@ -95,7 +106,7 @@ export function buildGrid(rows) {
 	const anchors = centre.map((o) => (o.n ? { c: o.c / o.n + 0.5, r: o.r / o.n + 0.5 } : null));
 
 	// the centre of tile i, as [lon, lat]
-	const centreOf = (i) => [minLon + ((i % cols) + 0.5 - M) * (unit / K), maxLat - (Math.floor(i / cols) + 0.5 - M) * unit];
+	const centreOf = (i) => [lon0 + ((i % cols) + 0.5) * (unit / K), lat0 - (Math.floor(i / cols) + 0.5) * unit];
 
-	return { cols, rows, gov, border, cellOf, centreOf, anchors, km: unit * 111 };
+	return { cols, rows, gov, border, cellOf, centreOf, anchors, km: unit * 111, unit, K, scale };
 }

@@ -53,7 +53,16 @@
 	// pinned ~10% from the top plus the tape: what's left of the screen decides the size (up to 15% bigger)
 	$: BIG = pageH ? Math.max(.8, Math.min(1.15, (winH * .88 - 40) / pageH)) : 1;
 	// centre of the whole section, minus where the page already sits (its left offset)
-	$: shift = centered && wrapEl ? Math.max(0, (demoW - wrapW * BIG) / 2 - wrapEl.offsetLeft) : 0;
+	// In Arabic the page sits on the right and grows from its top-right corner, so it moves left (negative shift).
+	let demoEl;
+	function pageLeft() {   // where the page's left edge would be without the transform, from the section's left edge
+		const p = wrapEl.offsetParent;
+		return (p && demoEl ? p.getBoundingClientRect().left - demoEl.getBoundingClientRect().left : 0) + wrapEl.offsetLeft;
+	}
+	$: shift = centered && wrapEl ? (() => {
+		const s = (demoW - wrapW * BIG) / 2 - (pageLeft() + ($isAr ? wrapW * (1 - BIG) : 0));
+		return $isAr ? Math.min(0, s) : Math.max(0, s);
+	})() : 0;
 	import grain from '../Data Viz/Timeline/Assets/paper-grain.webp';
 	import { PROPOSED_AR, CATEGORIES_AR } from '../Data Viz/Landmarks/landmarksAr.js';
 	import { TAG_ICON, TAG_COLOR } from '../Data Viz/Landmarks/landmarkMeta.js';
@@ -70,7 +79,7 @@
 <svelte:window bind:innerWidth={winW} bind:innerHeight={winH} />
 <!-- your question and Dali's answer, like every other question -->
 <Insight k="lmAnswer" note="lmQuestion"/>
-<div class='demo' bind:clientWidth={demoW}>
+<div class='demo' bind:this={demoEl} bind:clientWidth={demoW}>
 
 
 	<Scroller
@@ -132,7 +141,7 @@
 <!-- <svelte:body use:style={"background-color: #FDF6F5;"} /> -->
 <style>
 	.demo {
-		padding: 0 100px 3rem 0;   /* bottom room so the sticky map doesn't run into the next heading */
+		padding: 0 0 3rem; padding-inline-end: 100px;   /* bottom room so the sticky map doesn't run into the next heading */
 	}
 	
 	[slot="background"] {
@@ -150,7 +159,7 @@
 	
 		pointer-events: none;
 	}
-	.fg { padding: 0 0 45vh 60%; }   /* bubbles start right of Dali's map; room at the end so the last map stays put */
+	.fg { padding: 0 0 45vh; padding-inline-start: 60%; }   /* bubbles start beside Dali's map (right of it in English, left in Arabic); room at the end so the last map stays put */
 
 	/* phones: map on top, centred; the text scrolls over it as cards */
 	@media (max-width: 760px) {
@@ -185,7 +194,7 @@
 		text-align:center;
 		justify-content: center;
 		align-items: center; 
-		font-family: Quicksand, Vazirmatn;
+		font-family: Quicksand, Tajawal;
 	
 	}
 
@@ -218,13 +227,14 @@
 	/* the sea's faded edge stays on the page */
 	.drawing { clip-path: inset(-2rem 0 -1.5rem 0); }   /* the tape shows above; the sea is cut at the page's sides */
 	/* the page's handwritten header (same as the notebook slips) */
-	.page-k { margin: 0; font: 700 .68rem Quicksand, Vazirmatn, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B5523B; }
+	.page-k { margin: 0; font: 700 .68rem Quicksand, Tajawal, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B5523B; }
 	.page-t { margin: 0; font: 500 1.55rem/1.6rem Caveat, 'Segoe Print', cursive; color: #1E3F5C; max-width: 22rem; }
-	:global(.tn-ar) .page-t { font-family: 'Aref Ruqaa', Vazirmatn, serif; font-size: 1.25rem; }
+	:global(.tn-ar) .page-t { --tn-ar-font: 'FF Yaseer', 'Tajawal', serif; font-size: 1.25rem; }
 	/* the whole page (question + map + legend) must fit a laptop screen below the sticky top offset */
 	.drawing :global(svg) { height: clamp(250px, calc(88vh - 17rem), 500px); }
 	/* the page glides from the middle to the left when you reach "Now count" */
 	.drawing-wrap { transform-origin: 0 0; transition: transform .8s cubic-bezier(.45, .1, .25, 1); }
+	:global([dir="rtl"]) .drawing-wrap { transform-origin: 100% 0; }
 	.spacer { pointer-events: none !important; }
 	/* bubbles wait while the page is in the middle, then come in as it slides aside */
 	.fg section { transition: opacity .5s ease; }
@@ -235,7 +245,7 @@
 	@keyframes nudge { 0% { box-shadow: 0 0 0 0 rgba(198, 47, 47, .55); } 70% { box-shadow: 0 0 0 12px rgba(198, 47, 47, 0); } 100% { box-shadow: 0 0 0 0 rgba(198, 47, 47, 0); } }
 	.lead { margin: 0 0 .7rem; padding-bottom: .7rem; border-bottom: 1px dashed rgba(164, 115, 28, .4); }
 	.lead :global(b) { color: #A4731C; }
-	.who { display: flex; align-items: center; gap: .4rem; margin: 0 0 .3rem; font: 800 .9rem Quicksand, Vazirmatn, sans-serif; color: #A4731C; }
+	.who { display: flex; align-items: center; gap: .4rem; margin: 0 0 .3rem; font: 800 .9rem Quicksand, Tajawal, sans-serif; color: #A4731C; }
 	.who img { width: 2.4rem; height: 2.5rem; object-fit: contain; object-position: 50% 0; }
 	.bubble :global(h3), .bubble :global(h4) { margin: .2rem 0 .4rem; color: #4A2E25; }
 	@media (max-width: 760px) {

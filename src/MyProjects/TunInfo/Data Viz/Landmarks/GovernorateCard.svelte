@@ -127,7 +127,7 @@
   dialog[open] { animation: pop .3s cubic-bezier(.34, 1.56, .64, 1); }
   @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
 
-  .gc { position: relative; padding: 1.2rem 1.3rem 1.3rem; text-align: start; font-family: Quicksand, Vazirmatn, sans-serif; border-top: 6px solid #1E5B8C; }
+  .gc { position: relative; padding: 1.2rem 1.3rem 1.3rem; text-align: start; font-family: Quicksand, Tajawal, sans-serif; border-top: 6px solid #1E5B8C; }
   .close { position: absolute; top: .8rem; inset-inline-end: .8rem; width: 2.1rem; height: 2.1rem; border: none; border-radius: 50%; background: #F1E8DC; font-size: 1.3rem; line-height: 1; cursor: pointer; color: #3D2A22; }
 
   .top { display: grid; grid-template-columns: 230px 1fr; gap: 1.2rem; align-items: center; }

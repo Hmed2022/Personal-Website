@@ -7,7 +7,7 @@
   import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import { zellige, frieze, star } from './tunisianPatterns.js';
-  import { t, pick } from '../i18n.js';
+  import { t, pick, isAr } from '../i18n.js';
   import { realNotes } from '../Data Viz/Timeline/noteImage.js';   // "Real notes": show the engraved faces
 
   const IMG = import.meta.glob('./portraits/*.webp', { eager: true, as: 'url' });
@@ -44,7 +44,17 @@
     khaldoun: 'https://en.wikipedia.org/wiki/Ibn_Khaldun', elissa: 'https://en.wikipedia.org/wiki/Dido', hached: 'https://en.wikipedia.org/wiki/Farhat_Hached',
     kheireddine: 'https://en.wikipedia.org/wiki/Hayreddin_Pasha', rachiq: 'https://en.wikipedia.org/wiki/Ibn_Rachiq',
   };
-  const openWiki = (i) => { const u = i != null && WIKI[FACES[i].k]; if (u) window.open(u, '_blank', 'noopener'); };
+  // Tunisian version: the Arabic Wikipedia page (titles taken from Wikipedia's own language links)
+  const AR = (t) => 'https://ar.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_'));
+  const WIKI_AR = {
+    'hannibal-new': AR('حنبعل'), 'hannibal-old': AR('حنبعل'), amami: AR('صلاح الدين العمامي'),
+    'bourguiba-young': AR('الحبيب بورقيبة'), 'bourguiba-old': AR('الحبيب بورقيبة'),
+    chebbi30: AR('أبو القاسم الشابي'), chebbi10: AR('أبو القاسم الشابي'),
+    nouira: AR('الهادي نويرة'), tawhida: AR('توحيدة بن الشيخ'),
+    khaldoun: AR('ابن خلدون'), elissa: AR('عليسة'), hached: AR('فرحات حشاد'),
+    kheireddine: AR('خير الدين التونسي'), rachiq: AR('ابن رشيق القيرواني'),
+  };
+  const openWiki = (i) => { if (i == null) return; const k = FACES[i].k; const u = ($isAr && WIKI_AR[k]) || WIKI[k]; if (u) window.open(u, '_blank', 'noopener'); };
   const FACES = FACES_RAW.map((f) => ({
     ...f,
     left: CX + (f.left - CX) * TIGHT_X,
@@ -181,7 +191,7 @@
     padding: 0;           /* the bottom band is the title's last edge: no tiles below it */
     overflow: hidden;
     text-align: center;
-    font-family: Quicksand, Vazirmatn, sans-serif;
+    font-family: Quicksand, Tajawal, sans-serif;
     color: #3D2A22;
     background: var(--tn-paper, #FAF3E8);   /* covers the page pattern so the title's own zellige is the only one */
   }
@@ -196,6 +206,8 @@
   .band.top { margin-bottom: 1rem; }
   .band.bottom { margin-top: .6rem; }
 
+  /* fixed line height (the Arabic page sets 1.75): the heading must be as tall in both languages, or the portraits, sized to fit what is left of the screen, change size */
+  .heading, .caption { line-height: 1.5; }
   .heading { position: relative; z-index: 2; padding: 0 1rem; }
   .rosette {
     display: block; width: 34px; height: 34px; margin: 0 auto .4rem;

@@ -2,7 +2,7 @@
   // New note details window (ModalContent.svelte is kept). Opens from the timeline and the wallet.
   // Front/back flip, key facts, what the note was worth in dollars, and the other notes of the same value.
   import { fade, fly } from 'svelte/transition';
-  import { t, money, lang } from '../../../i18n.js';
+  import { t, money, lang, yrs } from '../../../i18n.js';
   import { realPhoto } from '../noteImage.js';
 
   export let open = false;
@@ -96,7 +96,7 @@
         <div class="facts" in:fly={{ y: 8, duration: 250 }}>
           <div class="fact"><span>{$t('nmIssued')}</span><b>{note.Issued}</b></div>
           <div class="fact"><span>{active ? $t('nmStatus') : $t('nmWithdrawn')}</span><b class:live={active}>{active ? $t('nmInCirc') : note.EndofCirculation}</b></div>
-          <div class="fact"><span>{$t('nmInUse')}</span><b>{years} {years === 1 ? $t('year') : $t('years')}</b></div>
+          <div class="fact"><span>{$t('nmInUse')}</span><b>{$yrs(years)}</b></div>
           {#if note.Width && note.Height}<div class="fact"><span>{$t('nmSize')}</span><b>{note.Width} × {note.Height} <small>{$t('mm')}</small></b></div>{/if}
         </div>
 
@@ -155,7 +155,7 @@
   dialog[open] { animation: pop .3s cubic-bezier(.34, 1.56, .64, 1); }
   @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
 
-  .nm { font-family: Quicksand, Vazirmatn, sans-serif; border-top: 6px solid var(--c); }
+  .nm { font-family: Quicksand, Tajawal, sans-serif; border-top: 6px solid var(--c); }
   header { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem .6rem; flex-wrap: wrap; }
   .badge { padding: .25rem .7rem; border-radius: 999px; background: var(--c); color: #FFFFFF; font-weight: 800; font-size: 1.2rem; }
   .badge small { font-size: .7rem; }
@@ -176,7 +176,7 @@
   .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .nav { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border: none; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); font-size: 1.5rem; line-height: 1; cursor: pointer; color: #1E3F5C; }
   .sides { display: flex; align-items: center; gap: .4rem; padding: .7rem 1.2rem 0; }
-  .sides button { font: 700 .8rem Quicksand, Vazirmatn, sans-serif; color: #4D6473; background: #FFFFFF; border: 1.5px solid #D9CFC2; border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
+  .sides button { font: 700 .8rem Quicksand, Tajawal, sans-serif; color: #4D6473; background: #FFFFFF; border: 1.5px solid #D9CFC2; border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
   .sides button.on { background: var(--c); border-color: var(--c); color: #FFFFFF; }
   .sides .tip { font-size: .72rem; color: #9C8B7B; margin-left: .3rem; }
 

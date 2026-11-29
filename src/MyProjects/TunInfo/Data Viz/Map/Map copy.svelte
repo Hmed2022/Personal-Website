@@ -308,7 +308,7 @@ button {
         display: flex;
     }
 	p, text{
-		font-family: Quicksand, Vazirmatn;
+		font-family: Quicksand, Tajawal;
 		font-weight: 400;
 	}
 

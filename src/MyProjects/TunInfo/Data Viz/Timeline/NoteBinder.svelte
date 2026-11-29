@@ -4,7 +4,7 @@
   // wide screens, one page on narrow ones). "Sort them" hands over to the timeline (on:sort).
   import { createEventDispatcher, tick } from 'svelte';
   import { fade } from 'svelte/transition';
-  import { t, pick, money } from '../../i18n.js';
+  import { t, pick, money, isAr } from '../../i18n.js';
   import { star, frieze } from '../../Components/tunisianPatterns.js';
   import { INTRUDERS, dinarRate } from './intruders.js';
   import { strayNote, sortRequest, closeRequest } from './strayStore.js';
@@ -199,7 +199,8 @@
     if (sx == null || !opened) return;
     const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
     sx = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+    // Arabic binder opens the other way: swipe right for the next page
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go((dx < 0) !== $isAr ? 1 : -1);
   }
   function go(dir) {
     const next = at + dir * step;
@@ -211,8 +212,8 @@
   function onKey(e) {
     if (e.key === 'Escape') dismissToast();
     if (!opened) return;
-    if (e.key === 'ArrowRight') go(1);
-    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go($isAr ? -1 : 1);
+    if (e.key === 'ArrowLeft') go($isAr ? 1 : -1);
   }
 
   // what sits under the turning leaf: going forward, the left page stays and the next right page shows;
@@ -230,7 +231,7 @@
 <svelte:window on:keydown={onKey} on:pointerdown={dismissToast} />
 
 <div class="binder-wrap" class:filling class:leaving bind:this={wrapEl} bind:clientWidth={width} style="--star:{star}; --frieze:{frieze}">
-  <div class="book" class:single class:closed={!opened && !opening} class:opening on:touchstart|passive={swipeStart} on:touchend={swipeEnd}>
+  <div class="book" class:rtl={$isAr} class:single class:closed={!opened && !opening} class:opening on:touchstart|passive={swipeStart} on:touchend={swipeEnd}>
     <!-- inside: the pages -->
     <div class="spread">
       {#if !single}
@@ -240,7 +241,7 @@
             <!-- inside of the cover, with a bookplate (the same one is printed on the back of the cover) -->
             <div class="plate">
               <span class="plate-star" aria-hidden="true"></span>
-              <span class="plate-k">{$t('bdPlate')}</span>
+              {#if !$isAr}<span class="plate-k">{$t('bdPlate')}</span>{/if}
               <span class="plate-line sign">
                 <canvas use:signPad aria-label={$t('bdSignHere')}></canvas>
                 {#if !signature}<span class="sign-hint" aria-hidden="true">✎ {$t('bdSignHere')}</span>{/if}
@@ -345,7 +346,7 @@
           {:else}
             <span class="plate">
               <span class="plate-star"></span>
-              <span class="plate-k">{$t('bdPlate')}</span>
+              {#if !$isAr}<span class="plate-k">{$t('bdPlate')}</span>{/if}
               <span class="plate-line sign">{#if signature}<img src={signature} alt="" />{/if}</span>
               <span class="plate-sub">{$t('bdPlateSub')}</span>
             </span>
@@ -463,7 +464,7 @@
   .sign-hint { position: absolute; left: 0; right: 0; bottom: .35rem; pointer-events: none; font-size: .8rem; font-style: italic; color: rgba(107, 74, 62, .55); }
   .sign-clear {
     position: absolute; right: -1.6rem; top: -.2rem; padding: 0 .3rem; border: 0; background: none; cursor: pointer;
-    font: 700 .68rem Quicksand, Vazirmatn, sans-serif; color: #8C4D3F; text-decoration: underline; opacity: .75;
+    font: 700 .68rem Quicksand, Tajawal, sans-serif; color: #8C4D3F; text-decoration: underline; opacity: .75;
   }
   .sign-clear:hover { opacity: 1; }
   .plate-sub { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -549,7 +550,7 @@
   .arrow:not(:disabled):hover { background: #8C4D3F; color: #FFFBF1; }
   .close-btn {
     margin-inline-start: .4rem; padding: .4rem .9rem; border: 1.5px solid #8C4D3F; border-radius: 999px; background: transparent; color: #8C4D3F;
-    font: 700 .8rem Quicksand, Vazirmatn, sans-serif; cursor: pointer; transition: background .2s, color .2s;
+    font: 700 .8rem Quicksand, Tajawal, sans-serif; cursor: pointer; transition: background .2s, color .2s;
   }
   .close-btn:hover { background: #8C4D3F; color: #FFFBF1; }
   .close-btn:disabled { opacity: .4; cursor: default; }
@@ -575,7 +576,7 @@
   .toast b { font-family: 'Acme', Quicksand, sans-serif; font-weight: 400; font-size: 1.15rem; color: var(--c); }
   .toast span { font-size: .88rem; line-height: 1.4; color: #4A2E25; }
   .toast-btns { display: flex; justify-content: center; gap: .6rem; margin-top: .5rem; flex-wrap: wrap; }
-  .t-btn { padding: .45rem 1.05rem; border-radius: 999px; cursor: pointer; font: 800 .85rem Quicksand, Vazirmatn, sans-serif; transition: transform .15s, background .15s; }
+  .t-btn { padding: .45rem 1.05rem; border-radius: 999px; cursor: pointer; font: 800 .85rem Quicksand, Tajawal, sans-serif; transition: transform .15s, background .15s; }
   .t-btn:hover { transform: translateY(-1px); }
   .t-btn:focus-visible { outline: 3px solid #1E5B8C; outline-offset: 2px; }
   .t-btn.toss { border: 0; background: var(--c); color: #FFFBF1; }
@@ -586,7 +587,7 @@
   .sort p { margin: 0 0 .7rem; font-size: .95rem; }
   .sort-btn {
     padding: .65rem 1.5rem; border: 0; border-radius: 999px; background: #8C4D3F; color: #FFFBF1; cursor: pointer;
-    font: 800 .95rem Quicksand, Vazirmatn, sans-serif; box-shadow: 0 3px 10px rgba(74, 46, 37, .3); transition: transform .2s, background .2s;
+    font: 800 .95rem Quicksand, Tajawal, sans-serif; box-shadow: 0 3px 10px rgba(74, 46, 37, .3); transition: transform .2s, background .2s;
   }
   .sort-btn:hover { background: #6E3A2F; transform: translateY(-2px); }
 
@@ -598,6 +599,19 @@
     .page { aspect-ratio: 3 / 3.6; --pt: .8rem; --px: .7rem; --pb: 1.6rem; }
     .pockets { gap: .5rem .4rem; }
   }
+  /* ---------- Arabic: a right-to-left binder ----------
+     The whole book is mirrored (rings on the right, the cover opens to the right, pages turn right to left),
+     then everything with writing or a picture on it is flipped back so it reads normally. */
+  .book.rtl { transform: scaleX(-1) translateX(0); }
+  /* the page is dir="rtl", which would already swap the grids; lay them out left to right so the mirror alone does the swap */
+  .book.rtl .spread, .book.rtl .pockets { direction: ltr; }
+  .book.rtl .pocket, .book.rtl .plate, .book.rtl .folio, .book.rtl .blank { direction: rtl; }
+  .book.rtl.closed:not(.single) { transform: scaleX(-1) translateX(-25%); }
+  .book.rtl .pocket,
+  .book.rtl .folio, .book.rtl .blank,
+  .book.rtl .cover-face > * { transform: scaleX(-1); }
+  .book.rtl .plate { transform: translate(-50%, -50%) scaleX(-1); }
+  .book.rtl .cover:hover .cover-cta { transform: scaleX(-1) translateY(-2px); }
   @media (prefers-reduced-motion: reduce) {
     .book, .cover { transition: none; }
     .leaf { animation-duration: 1ms; }

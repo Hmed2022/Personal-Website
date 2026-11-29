@@ -72,9 +72,9 @@
 </div>
 
 <style>
-  .cc { font-family: Quicksand, Vazirmatn, sans-serif; color: #3D2A22; }
+  .cc { font-family: Quicksand, Tajawal, sans-serif; color: #3D2A22; }
   .legend { display: flex; flex-wrap: wrap; gap: .35rem .5rem; justify-content: center; }
-  .leg { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem .25rem .3rem; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--tc) 35%, transparent); background: color-mix(in srgb, var(--tc) 12%, transparent); font: 700 .78rem Quicksand, Vazirmatn, sans-serif; color: var(--tc); cursor: default; transition: opacity .2s; }
+  .leg { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem .25rem .3rem; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--tc) 35%, transparent); background: color-mix(in srgb, var(--tc) 12%, transparent); font: 700 .78rem Quicksand, Tajawal, sans-serif; color: var(--tc); cursor: default; transition: opacity .2s; }
   .leg img { width: 1.1rem; height: 1.1rem; border-radius: 4px; background: var(--tc); }
   .leg.dim { opacity: .35; }
   .hint { margin: .4rem 0 1.1rem; text-align: center; font-size: .78rem; color: #7A8B92; }

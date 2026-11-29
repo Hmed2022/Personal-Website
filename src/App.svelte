@@ -4,6 +4,7 @@
 	import Header from './components/Header.svelte';
 	import RouteLoading from './components/RouteLoading.svelte';
 	import TunLoading from './MyProjects/TunInfo/Components/TunLoading.svelte';   // flag-emblem loader for the banknotes piece
+	import MosqLoading from './MyProjects/TnMosq/MosqLoading.svelte';   // small mosaic mosque for the mosques piece
 	// import Home from './pages/Home_old.svelte';   // previous landing page (kept)
 	import Home from './pages/HomeNew.svelte';      // the landing page stays in the main bundle
 
@@ -107,7 +108,7 @@
     // '/Anniv': lazy(() => import('./MyProjects/Anniversary/Aniv.svelte')),
     '/Names': lazy(() => import('./MyProjects/Names/names.svelte')),
     '/cardmagic': lazy(() => import('./MyProjects/CardMagic/CardMagic.svelte')),
-    '/tnMosq': lazy(() => import('./MyProjects/TnMosq/TunMosq.svelte')),   // draft
+    '/tnMosq': wrap({ asyncComponent: safe(() => import('./MyProjects/TnMosq/TunMosq.svelte')), loadingComponent: MosqLoading }),   // draft
     // anything else (e.g. #/oops): a small "uncharted territory" page instead of a blank screen
     '*': lazy(() => import('./pages/NotFound.svelte'))
   };

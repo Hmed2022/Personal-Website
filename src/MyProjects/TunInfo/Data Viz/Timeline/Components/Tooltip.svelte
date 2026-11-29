@@ -44,7 +44,7 @@
 
 
 	p{
-		font-family: Quicksand, Vazirmatn;
+		font-family: Quicksand, Tajawal;
 		font-size:0.8rem;
 		margin:0
 	}

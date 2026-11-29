@@ -161,7 +161,7 @@
 
 <div class="wrap">
 	<div class="mapbox" bind:clientWidth={mapW}>
-		<canvas bind:this={canvas} aria-label="Map of Tunisia coloured by the time of {LABEL[prayer]} on {dayLabel(day, year)}" role="img" />
+		<canvas bind:this={canvas} aria-label="Map of Tunisia coloured by the time of {LABEL[prayer]} on {dayLabel(day, year)}" />
 	</div>
 	<div class="side">
 		{#if first && last}

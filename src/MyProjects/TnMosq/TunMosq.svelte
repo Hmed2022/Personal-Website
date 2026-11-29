@@ -10,6 +10,7 @@
 	import Plaque from './components/Plaque.svelte';
 	import MosaicBox from './components/MosaicBox.svelte';
 	import LeghreebMosaic from './components/LeghreebMosaic.svelte';
+	import LeghreebFriday from './components/LeghreebFriday.svelte';
 	import CountScrolly from './components/CountScrolly.svelte';
 	import TileBars from './components/TileBars.svelte';
 	import NamesSection from './components/NamesSection.svelte';
@@ -17,6 +18,12 @@
 	import AtlasSection from './components/AtlasSection.svelte';
 	import AddMosque from './components/AddMosque.svelte';
 	import PrayerSection from './components/PrayerSection.svelte';
+	import Footer from '../../components/footer.svelte';
+	// the site footer, recoloured to the page's navy and beige
+	const FOOTER_THEME = {
+		ink: '#ecd9b4', muted: '#cdb88f', accent: '#8cb4e6', hover: '#e8b13e',
+		border: 'transparent', bg: '#0b1838', logoBg: '#2b5fae'
+	};
 	import { SUMMARY } from './countMap.js';
 
 	// the stat boxes, computed from the data (Data/build_tnmosq_data.py)
@@ -247,6 +254,30 @@
 	/** @type {(e: MouseEvent) => void} */ let pokeHero = () => {};
 	/** @type {(e: MouseEvent) => void} */ let pokeWall = () => {};
 	$: m = MOSQUES[current];
+
+	// the chapters that open one at a time (07, add a mosque, is outside this list and always shown)
+	const SECTIONS = [
+		{ id: 'count', tab: '01', text: 'How many mosques does Tunisia have?' },
+		{ id: 'names', tab: '03', text: 'What are they called?' },
+		{ id: 'qibla', tab: '04', text: 'Which way do they face?' },
+		{ id: 'prayer', tab: '05', text: 'When does Tunisia pray?' },
+		{ id: 'atlas', tab: '06', text: 'The atlas' }
+	];
+	// #/tnMosq?s=atlas (or names, qibla, prayer) opens on that chapter; ?at=… opens the atlas
+	const hashQ = new URLSearchParams(location.hash.split('?')[1] || '');
+	let open = SECTIONS.some((x) => x.id === hashQ.get('s')) ? hashQ.get('s') : hashQ.get('at') ? 'atlas' : 'count';
+	let tabEls = [];
+	function choose(id) { open = id; }
+	// arrow keys move between the signs, like any tab list
+	function tabKeys(e, i) {
+		const n = SECTIONS.length;
+		const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+		let j = k ? (i + k + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+		if (j < 0) return;
+		e.preventDefault();
+		choose(SECTIONS[j].id);
+		tabEls[j].focus();
+	}
 	const SIGNS = MOSQUES.map((q) => ({ text: q.name, tab: q.place }));
 	let vw = 1200;
 	$: small = vw < 640;
@@ -264,7 +295,7 @@
 
 
 <!-- svelte-ignore a11y-click-events-have-key-events -->
-<div class="page" data-only={(location.hash.match(/only=(\d)/) || [])[1] || ''} bind:this={pageEl} on:click={pokeWall}>
+<div class="page" bind:this={pageEl} on:click={pokeWall}>
 	<div class="wall-wrap" aria-hidden="true"><canvas class="wall" bind:this={bgCanvas} /></div>
 	<!-- Leghreeb in half-size tiles, one tile in from the corner so he still lines up with the scene's grid -->
 	<div class="home" style="top:{label.tile}px; left:{label.tile}px">
@@ -284,66 +315,62 @@
 	</header>
 
 	<main>
-		<!-- 01: the project, cream mosaic in a black-and-white door frame -->
-		<section class="panel">
+		<!-- the chapters: their street signs, three per row; click one to open it below.
+		     Only one is open at a time, to keep the page short. 07 (add a mosque) is always shown. -->
+		<nav class="chooser" role="tablist" aria-label="Chapters">
+			{#each SECTIONS as sec, i}
+				<button
+					type="button"
+					role="tab"
+					id="tab-{sec.id}"
+					aria-selected={open === sec.id}
+					aria-controls="panel-{sec.id}"
+					tabindex={open === sec.id ? 0 : -1}
+					class:on={open === sec.id}
+					on:click={() => choose(sec.id)}
+					on:keydown={(e) => tabKeys(e, i)}
+					bind:this={tabEls[i]}
+				>
+					<Plaque tab={sec.tab} text={sec.text} tile={small ? 3 : 3} align="center" label="{sec.tab}: {sec.text}" />
+				</button>
+			{/each}
+		</nav>
+
+		<section class="panel" class:wide={open === 'atlas'} id="panel-{open}" role="tabpanel" aria-labelledby="tab-{open}">
 			<MosaicBox variant="light" frame="ablaq" tile={small ? 6 : 9} pad={small ? 18 : 36}>
-				<Plaque tab="01" text="How many mosques does Tunisia have?" tile={small ? 3 : 5} align="center" />
-				<p class="body">
-					Every minaret, every neighbourhood masjid, every village mosque, placed on one map and read for what
-					it says about the country. Nobody seems to have one list, so we are building it from OpenStreetMap,
-					Wikidata and other open sources, merging duplicates and reading each building's outline: how big it
-					is, which way it faces, and how far it sits from the next one.
-				</p>
+				{#if open === 'count'}
+					<p class="body">
+						Every minaret, every neighbourhood masjid, every village mosque, placed on one map and read for what
+						it says about the country. Nobody seems to have one list, so we are building it from OpenStreetMap,
+						Wikidata and other open sources, merging duplicates and reading each building's outline: how big it
+						is, which way it faces, and how far it sits from the next one.
+					</p>
 
-				<div class="stats">
-					{#each STATS as s}
-						<MosaicBox variant="light" frame="thin" tile={6} pad={14}>
-							<Plaque bare text={s.n} tile={small ? 4 : 5} color="#2b5fae" align="center" />
-							<span class="stat-l">{s.label}</span>
-						</MosaicBox>
-					{/each}
-				</div>
-				<p class="fine">Draft figures. Collection is still under way, so every number here will change.</p>
+					<div class="stats">
+						{#each STATS as s}
+							<MosaicBox variant="light" frame="thin" tile={6} pad={14}>
+								<Plaque bare text={s.n} tile={small ? 4 : 5} color="#2b5fae" align="center" />
+								<span class="stat-l">{s.label}</span>
+							</MosaicBox>
+						{/each}
+					</div>
+					<p class="fine">Draft figures. Collection is still under way, so every number here will change.</p>
 
-				<!-- the count: a sticky tiled map that fills with mosques as you scroll -->
-				<CountScrolly {small} />
+					<!-- the count: a sticky tiled map that fills with mosques as you scroll -->
+					<CountScrolly {small} />
 
-				<h3 class="sub">Found so far, by governorate</h3>
-				<p class="note">Each tile is 10 mosques. A lighter last tile means it is only partly filled.</p>
-				<TileBars tile={small ? 5 : 9} />
-
-			</MosaicBox>
-		</section>
-
-		<!-- 03: the names -->
-		<section class="panel">
-			<MosaicBox variant="light" frame="ablaq" tile={small ? 6 : 9} pad={small ? 18 : 36}>
-				<Plaque tab="03" text="What are they called?" tile={small ? 3 : 5} align="center" />
-				<NamesSection {small} />
-			</MosaicBox>
-		</section>
-
-		<!-- 04: which way do they face -->
-		<section class="panel">
-			<MosaicBox variant="light" frame="ablaq" tile={small ? 6 : 9} pad={small ? 18 : 36}>
-				<Plaque tab="04" text="Which way do they face?" tile={small ? 3 : 5} align="center" />
-				<QiblaSection {small} />
-			</MosaicBox>
-		</section>
-
-		<!-- prayer times across the country -->
-		<section class="panel">
-			<MosaicBox variant="light" frame="ablaq" tile={small ? 6 : 9} pad={small ? 18 : 36}>
-				<Plaque tab="05" text="When does Tunisia pray?" tile={small ? 3 : 5} align="center" />
-				<PrayerSection {small} />
-			</MosaicBox>
-		</section>
-
-		<!-- 08: the atlas -->
-		<section class="panel wide">
-			<MosaicBox variant="light" frame="ablaq" tile={small ? 6 : 9} pad={small ? 18 : 36}>
-				<Plaque tab="08" text="The atlas" tile={small ? 3 : 5} align="center" />
-				<AtlasSection {small} />
+					<h3 class="sub">Found so far, by governorate</h3>
+					<p class="note">Each tile is 10 mosques. A lighter last tile means it is only partly filled.</p>
+					<TileBars tile={small ? 5 : 9} />
+				{:else if open === 'names'}
+					<NamesSection {small} />
+				{:else if open === 'qibla'}
+					<QiblaSection {small} />
+				{:else if open === 'prayer'}
+					<PrayerSection {small} />
+				{:else if open === 'atlas'}
+					<AtlasSection {small} />
+				{/if}
 			</MosaicBox>
 		</section>
 
@@ -358,12 +385,18 @@
 			</MosaicBox>
 		</section>
 	</main>
+
+	<!-- black-and-white blocks like the band under the opening scene, then the site footer -->
+	<div class="site-foot" style="--t:{label.tile}px">
+		<div class="band" aria-hidden="true" />
+		<Footer theme={FOOTER_THEME}>
+			<!-- Leghreeb, as drawn, in his Friday jebba and chechia -->
+			<LeghreebFriday slot="logo" size={72} />
+		</Footer>
+	</div>
 </div>
 
 <style>
-	/* TEMP-ONLY */ .page:not([data-only='']) > header { display: none; }
-	.page[data-only='3'] main > section:not(:nth-of-type(2)), .page[data-only='4'] main > section:not(:nth-of-type(3)),
-	.page[data-only='5'] main > section:not(:nth-of-type(4)), .page[data-only='8'] main > section:not(:nth-of-type(5)), .page[data-only='7'] main > section:not(:nth-of-type(6)), .page[data-only='1'] main > section:not(:nth-of-type(1)) { display: none; }
 	/* the wall sits behind everything and scrolls with the page */
 	.wall-wrap {
 		position: absolute;
@@ -373,7 +406,8 @@
 	}
 	.wall { display: block; }
 	.page > header,
-	.page > main {
+	.page > main,
+	.page > .site-foot {
 		position: relative;
 		z-index: 1;
 	}
@@ -424,6 +458,50 @@
 	}
 	/* ---- panels ---- */
 	.panel.wide { max-width: 1200px; }
+	.chooser {
+		max-width: 1000px;
+		margin: 72px auto 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center; /* a short last row sits in the middle */
+		align-items: flex-end;
+		gap: 18px 16px;
+	}
+	.chooser button {
+		flex: 0 0 calc((100% - 32px) / 3);
+		padding: 8px;
+		background: transparent;
+		border: 0;
+		cursor: pointer;
+		opacity: 0.78;
+		transition: opacity 0.2s, transform 0.2s;
+	}
+	.chooser button:hover { opacity: 0.9; transform: translateY(-2px); }
+	.chooser button.on { opacity: 1; transform: translateY(-3px); }
+	.chooser button.on::after {
+		/* a small gold marker under the open chapter */
+		content: '';
+		display: block;
+		width: 44px;
+		height: 6px;
+		margin: 8px auto 0;
+		background: #e8b13e;
+		box-shadow: 0 0 0 2px #0a1630;
+	}
+	.chooser button:focus-visible { outline: 3px solid #e8b13e; outline-offset: 2px; }
+	.chooser + .panel { margin-top: 26px; }
+	@media (max-width: 640px) { .chooser button { flex-basis: calc((100% - 16px) / 2); } }
+	@media (prefers-reduced-motion: reduce) { .chooser button { transition: none; } .chooser button:hover, .chooser button.on { transform: none; } }
+	.site-foot { margin-top: 40px; background: #0b1838; }
+	.site-foot :global(.site-footer) { margin-top: 0; }
+	/* 5 tiles tall: dark line, three rows of white blocks (3 tiles wide) on black, dark line */
+	.band {
+		height: calc(var(--t) * 5);
+		background:
+			linear-gradient(#0a1630 0 0) top / 100% var(--t) no-repeat,
+			linear-gradient(#0a1630 0 0) bottom / 100% var(--t) no-repeat,
+			repeating-linear-gradient(90deg, #f4f1ea 0 calc(var(--t) * 3), #2c2c33 0 calc(var(--t) * 6)) center / 100% calc(var(--t) * 3) no-repeat;
+	}
 	.add-intro { color: #ece6da; font-size: 1.05rem; line-height: 1.6; max-width: 640px; margin: 24px auto 22px; }
 	.panel {
 		max-width: 1000px;
@@ -456,36 +534,6 @@
 	.stat-l { display: block; margin-top: 10px; font-size: 0.9rem; line-height: 1.35; }
 	.fine { font-size: 0.85rem; color: #5d6780; margin: 12px auto 0; }
 
-	.chapters {
-		list-style: none;
-		padding: 0;
-		margin: 28px 0 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 12px;
-	}
-	.ch { display: flex; gap: 14px; align-items: flex-start; }
-	.ch :global(.plaque) { width: auto; flex-shrink: 0; }
-	.chapters h3 {
-		font-family: 'Fraunces', Georgia, serif;
-		font-weight: 600;
-		font-size: 1.12rem;
-		margin: 0 0 6px;
-		color: #ece6da;
-	}
-	.chapters p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #b8b2a6; }
 
-	footer {
-		max-width: 1000px;
-		margin: 72px auto 0;
-		text-align: center;
-	}
-	footer p {
-		display: inline-block;
-		margin: 14px 0 0;
-		background: rgba(11, 24, 56, 0.9);
-		padding: 6px 12px;
-		color: var(--beige);
-	}
 
 </style>

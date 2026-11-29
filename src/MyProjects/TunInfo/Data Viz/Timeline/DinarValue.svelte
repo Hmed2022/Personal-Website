@@ -178,7 +178,7 @@
 </div>
 
 <style>
-  .dv { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.2rem; font-family: Quicksand, Vazirmatn, sans-serif; color: #3D2A22; }
+  .dv { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.2rem; font-family: Quicksand, Tajawal, sans-serif; color: #3D2A22; }
   .chart-card, .calc { background: rgba(181, 82, 59, .06); border: 1px solid rgba(181, 82, 59, .18); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: 0 4px 16px rgba(61, 42, 34, .06); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; }
   h4 { margin: 0; font-family: 'Acme', Quicksand, sans-serif; font-weight: 400; font-size: 1.15rem; color: #1E3F5C; }
@@ -210,7 +210,7 @@
   .row { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; flex-wrap: wrap; }
   .lbl { width: 3.2rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8A7A6B; }
   .chips { display: flex; flex-wrap: wrap; gap: .3rem; flex: 1; }
-  .chips button { font: 700 .8rem Quicksand, Vazirmatn, sans-serif; color: #4D6473; background: rgba(255, 255, 255, .45); border: 1.5px solid #D9CFC2; border-radius: 999px; padding: .2rem .55rem; cursor: pointer; }
+  .chips button { font: 700 .8rem Quicksand, Tajawal, sans-serif; color: #4D6473; background: rgba(255, 255, 255, .45); border: 1.5px solid #D9CFC2; border-radius: 999px; padding: .2rem .55rem; cursor: pointer; }
   .chips button.on { background: #B5523B; border-color: #B5523B; color: #FFFFFF; }
   .row input { flex: 1; accent-color: #B5523B; }
   .yr { font-family: 'Acme', Quicksand, sans-serif; font-weight: 400; font-size: 1.3rem; color: #B5523B; }

@@ -26,7 +26,7 @@
   import real58 from '../../Components/eras/real-5-1958.webp';
   import real60 from '../../Components/eras/real-5-1960.webp';
   import { zellige, frieze, star } from '../../Components/tunisianPatterns.js';
-  import { t, pick, money, lang, isAr } from '../../i18n.js';
+  import { t, pick, money, lang, isAr, yrs } from '../../i18n.js';
   import eraYoung from './Assets/era-young.webp';
   import eraOld from './Assets/era-old.webp';
   import eraTawhida from './Assets/era-tawhida.webp';
@@ -530,7 +530,7 @@
         {#if n.numerals}<span class="tip-num">{$t(n.numerals)}</span>{/if}
 
         <div class="tip-span">
-          <div class="tip-row"><span>{n.Issued} – {f.active ? $t('today') : n.EndofCirculation}</span><b>{f.years} {f.years === 1 ? $t('year') : $t('years')}</b></div>
+          <div class="tip-row"><span>{n.Issued} – {f.active ? $t('today') : n.EndofCirculation}</span><b>{$yrs(f.years)}</b></div>
           <div class="span-bar" dir="ltr"><i style="left:{spanPct(n.Issued)}%; width:{Math.max(1.5, spanPct(f.until) - spanPct(n.Issued))}%"></i></div>
           <div class="span-ends" dir="ltr"><span>1958</span><span>{$t('today')}</span></div>
         </div>
@@ -567,7 +567,7 @@
     margin: 1.5rem auto;
     padding: 3.2rem 2.2rem 2.6rem;
     color: #4A2E25;
-    font-family: Quicksand, Vazirmatn, sans-serif;
+    font-family: Quicksand, Tajawal, sans-serif;
     background-color: #F3E7CC;
     border: 2px solid #8C4D3F;
     outline: 1px solid rgba(140, 77, 63, .5);
@@ -635,10 +635,10 @@
   }
   .story .jot::before { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 1.3rem; border-inline-start: 1px solid rgba(181, 82, 59, .35); }
   .story .tape { position: absolute; top: -.55rem; left: 50%; width: 4.5rem; height: 1.1rem; transform: translateX(-50%) rotate(2deg); background: rgba(233, 214, 170, .75); }
-  .story .jot-k { margin: 0; padding-inline-start: .9rem; font: 700 .64rem Quicksand, Vazirmatn, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B5523B; }
+  .story .jot-k { margin: 0; padding-inline-start: .9rem; font: 700 .64rem Quicksand, Tajawal, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B5523B; }
   .story .jot-t { margin: 0; padding-inline-start: .9rem; font-family: Caveat, 'Segoe Print', cursive; font-weight: 500; font-size: 1.7rem; line-height: 1.75rem; color: #1E3F5C; }
   .story .jot.ar { transform: rotate(1deg); }
-  .story .jot.ar .jot-t { font-family: 'Aref Ruqaa', Vazirmatn, serif; font-size: 1.4rem; }
+  .story .jot.ar .jot-t { --tn-ar-font: 'FF Yaseer', 'Tajawal', serif; font-size: 1.4rem; }
   .story-who { display: flex; align-items: center; gap: .4rem; margin: .2rem 0 .3rem; font-size: .9rem; font-weight: 800; color: var(--ec); }
   .story-who img { width: 2.4rem; height: 2.5rem; object-fit: contain; object-position: 50% 0; }
   .story :global(b) { font-weight: 700; color: #3D2A22; }
@@ -671,10 +671,10 @@
   .controls.no-eras { justify-content: center; }
   .split { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto 1.2rem; padding: 1rem 1.3rem; text-align: center; border: 1.5px dashed rgba(140, 77, 63, .45); border-radius: 12px; background: rgba(255, 251, 241, .6); }
   .split p { margin: 0 0 .8rem; font-size: .95rem; line-height: 1.5; }
-  .split-btn { padding: .6rem 1.4rem; border: 0; border-radius: 999px; background: #8C4D3F; color: #FFFBF1; cursor: pointer; font: 800 .92rem Quicksand, Vazirmatn, sans-serif; box-shadow: 0 3px 10px rgba(74, 46, 37, .3); transition: transform .2s, background .2s; }
+  .split-btn { padding: .6rem 1.4rem; border: 0; border-radius: 999px; background: #8C4D3F; color: #FFFBF1; cursor: pointer; font: 800 .92rem Quicksand, Tajawal, sans-serif; box-shadow: 0 3px 10px rgba(74, 46, 37, .3); transition: transform .2s, background .2s; }
   .split-btn:hover { background: #6E3A2F; transform: translateY(-2px); }
   .views { position: relative; z-index: 1; display: flex; width: fit-content; gap: .25rem; margin: 0 auto 1.2rem; padding: .25rem; border-radius: 999px; background: rgba(140, 77, 63, .1); }
-  .views button { font: 700 .88rem Quicksand, Vazirmatn, sans-serif; color: #6B4A3E; background: none; border: none; border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; transition: background .2s, color .2s; }
+  .views button { font: 700 .88rem Quicksand, Tajawal, sans-serif; color: #6B4A3E; background: none; border: none; border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; transition: background .2s, color .2s; }
   .views button.on { background: #8C4D3F; color: #FFFBF1; box-shadow: 0 1px 4px rgba(74, 46, 37, .25); }
   .life { position: relative; z-index: 1; }
   .life-take { margin: 1.2rem 0 0; padding: .8rem 1rem; border-inline-start: 4px solid #8C4D3F; border-radius: 6px; background: rgba(255, 251, 241, .7); font-size: .92rem; line-height: 1.55; }
@@ -761,7 +761,7 @@
   .flyer.gone { opacity: 0; transition-property: left, top, width, height, transform, box-shadow, opacity; }
   .unsort { position: relative; z-index: 2; text-align: center; margin: 0 0 1rem; transition: opacity .6s ease; }
   .unsort button { padding: .5rem 1.2rem; border-radius: 999px; border: 1.5px solid #8C4D3F; background: #FFFBF1; color: #8C4D3F; cursor: pointer;
-    font: 800 .88rem Quicksand, Vazirmatn, sans-serif; transition: background .2s, color .2s, transform .2s; }
+    font: 800 .88rem Quicksand, Tajawal, sans-serif; transition: background .2s, color .2s, transform .2s; }
   .unsort button:hover { background: #8C4D3F; color: #FFFBF1; transform: translateY(-1px); }
   .unsort button:focus-visible { outline: 3px solid #1E5B8C; outline-offset: 2px; }
   .handling {

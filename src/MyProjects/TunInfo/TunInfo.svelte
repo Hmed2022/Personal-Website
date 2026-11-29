@@ -91,7 +91,7 @@
         setTimeout(() => sortRequest.update((n) => n + 1), 750);
     }   // the $20 / €20 joke from the binder
     import daliFull from "./Components/dali-full.svg"
-    import { t, lang, dir } from "./i18n.js";
+    import { t, lang, dir, htmlLang, AR_ENABLED } from "./i18n.js";
 
     let selectedLanguage = "english"; // Default to English
 
@@ -131,9 +131,9 @@
 
 
 <NoteViewSwitch/>
-<!-- <LangSwitch/> Arabic switched off for now (see AR_ENABLED in i18n.js) -->
+{#if AR_ENABLED}<LangSwitch/>{/if}
 <BackToBinder/>
-<div class="tn-page" class:tn-ar={$lang === 'ar'} lang={$lang} dir={$dir}>
+<div class="tn-page" class:tn-ar={$lang === 'ar'} lang={$htmlLang} dir={$dir}>
 <div class="Title">
     <div class="svg">
         <!-- <Title/> previous animated title, kept -->
@@ -378,17 +378,25 @@
 <Footer theme={{ logoBg: 'transparent', logoFill: 'transparent', logoInk: '#1E3F5C' }} />
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap');
+    /* handwriting font for the Tunisian notes (FF Yaseer, local files) */
+    @font-face { font-family: 'FF Yaseer'; src: url('../../assets/Fonts/FFYaseer/FFYaseer-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'FF Yaseer'; src: url('../../assets/Fonts/FFYaseer/FFYaseer-Solid.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 
-    /* Arabic: one readable Arabic font everywhere, except text marked lang="en"
-       (the parts that stay bilingual, e.g. the English title) */
-    :global(.tn-ar *:not([lang=en]):not([lang=en] *)) {
-        font-family: 'Vazirmatn', 'Quicksand', sans-serif !important;
+    /* Tunisian (Derja) version: Tajawal for reading everywhere, except text marked lang="en"
+       (the parts that stay bilingual, e.g. the English title).
+       A component can swap the font for one element by setting --tn-ar-font on it
+       (the handwritten notes use FF Yaseer, the headings Lalezar). It is inherited, so it covers the element's children too. */
+    :global(.tn-ar *:not([lang=en]):not(.tn-ar [lang=en] *)) {
+        font-family: var(--tn-ar-font, 'Tajawal', 'Quicksand', sans-serif) !important;
         letter-spacing: normal !important;
     }
-    :global(.tn-ar) { line-height: 1.75; }
+    /* RTL: anything that pokes out sideways (the closed binder slides right when mirrored) is cut off instead of widening the page */
+    :global(.tn-ar) { line-height: 1.75; overflow-x: clip; }
+    /* headings (Acme in English): a bold Arabic display face */
+    :global(.tn-ar :is(h1, h2, h3, h4)) { --tn-ar-font: 'Lalezar', 'Tajawal', sans-serif; font-weight: 400; }
     /* Arabic shown inside the English piece (names on the notes, the bank's name...) uses the same font */
-    :global([lang="ar"]), :global(.tn-page .ar) { font-family: 'Vazirmatn', 'Quicksand', sans-serif; }
+    :global([lang|="ar"]), :global(.tn-page .ar) { font-family: 'Tajawal', 'Quicksand', sans-serif; }
     :global(mark.purple) { background-color: #C6AFC0; color: #FDF6F5; padding: 0 .25em; border-radius: 3px; }
 
 
@@ -418,7 +426,7 @@
         .caption {
             margin-top: 0%;
             text-align:center;
-            font-family: Quicksand, Vazirmatn;
+            font-family: Quicksand, Tajawal;
             color:#BF5630;
             font-size: 0.75rem;
             font-weight:bold
@@ -464,7 +472,7 @@
     .sort-nudge { margin: 2.5rem 0 4rem; }
     .sn { text-align: center; margin: -1.2rem 0 0; }
     .sn button { padding: .65rem 1.5rem; border: 0; border-radius: 999px; background: #8C4D3F; color: #FFFBF1; cursor: pointer;
-        font: 800 .95rem Quicksand, Vazirmatn, sans-serif; box-shadow: 0 3px 10px rgba(74, 46, 37, .3); transition: transform .2s, background .2s; }
+        font: 800 .95rem Quicksand, Tajawal, sans-serif; box-shadow: 0 3px 10px rgba(74, 46, 37, .3); transition: transform .2s, background .2s; }
     .sn button:hover { background: #6E3A2F; transform: translateY(-2px); }
     .introText.second { margin-top: .9rem; }
     /* key phrases for readers who scan: a highlighter stroke, like the collector's own notes */
@@ -505,7 +513,7 @@
     } */
 
     p, h1, h2,h3,option{
-        font-family: Quicksand, Vazirmatn;
+        font-family: Quicksand, Tajawal;
     }
 
     .centered { text-align: center; }

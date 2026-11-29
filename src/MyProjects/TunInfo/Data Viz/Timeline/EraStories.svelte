@@ -108,7 +108,7 @@
   </div>
 
 <style>
-  .stories { display: grid; gap: 1.6rem; max-width: 62rem; margin: 1.5rem auto; padding: 0 1rem; box-sizing: border-box; font-family: Quicksand, Vazirmatn, sans-serif; color: #4A2E25; text-align: start; }
+  .stories { display: grid; gap: 1.6rem; max-width: 62rem; margin: 1.5rem auto; padding: 0 1rem; box-sizing: border-box; font-family: Quicksand, Tajawal, sans-serif; color: #4A2E25; text-align: start; }
   .story {
     display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.4rem;
     padding: 1.1rem 1.3rem; border-radius: 8px;
@@ -127,11 +127,11 @@
   }
   .story .jot::before { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 1.3rem; border-inline-start: 1px solid rgba(181, 82, 59, .35); }
   .story .tape { position: absolute; top: -.55rem; left: 50%; width: 4.5rem; height: 1.1rem; transform: translateX(-50%) rotate(2deg); background: rgba(233, 214, 170, .75); }
-  .story .jot-k { margin: 0; padding-inline-start: .9rem; font: 700 .64rem Quicksand, Vazirmatn, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B5523B; }
+  .story .jot-k { margin: 0; padding-inline-start: .9rem; font: 700 .64rem Quicksand, Tajawal, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B5523B; }
   .story .jot p.jot-t { margin: 0; padding-inline-start: .9rem; font-family: Caveat, 'Segoe Print', cursive; font-weight: 500; font-size: 1.7rem; line-height: 1.75rem; color: #1E3F5C; }
   .story .jot.ar { transform: rotate(1deg); }
   .story .jot-t :global(b) { background: linear-gradient(transparent 55%, rgba(227, 167, 42, .45) 55%, rgba(227, 167, 42, .45) 92%, transparent 92%); font-weight: 700; padding: 0 .08em; color: #1E3F5C; }
-  .story .jot.ar p.jot-t { font-family: 'Aref Ruqaa', Vazirmatn, serif; font-size: 1.4rem; }
+  .story .jot.ar p.jot-t { --tn-ar-font: 'FF Yaseer', 'Tajawal', serif; font-size: 1.4rem; }
   .story-who { display: flex; align-items: center; gap: .4rem; margin: .2rem 0 .3rem; font-size: .9rem; font-weight: 800; color: var(--ec); }
   .story-who img { width: 2.4rem; height: 2.5rem; object-fit: contain; object-position: 50% 0; }
   .story :global(b) { font-weight: 700; color: #3D2A22; }

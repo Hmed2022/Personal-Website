@@ -3,7 +3,7 @@
   import { flip } from 'svelte/animate';
   import data from './Data/data.js';
   import NoteModal from './Components/NoteModal.svelte';   // same details window as the timeline
-  import { t, pick, money } from '../../i18n.js';
+  import { t, pick, money, yrs } from '../../i18n.js';
 
   const NOW = 2023;
   const COLORS = { 0.5: '#0388A6', 1: '#025E73', 5: '#005C53', 10: '#BF5630', 20: '#8C4D3F', 30: '#AB7E56', 50: '#C9A46F' };
@@ -61,9 +61,9 @@
             <span class="who">{$pick(x.n.ObserveInEnglish, x.n.ObserveInArabic)}</span>
             <span class="span" dir="ltr">{x.start}–{x.active ? '' : String(x.end).slice(2)}</span>
           </span>
-          <span class="track" dir="ltr">
+          <span class="track">
             <span class="bar" class:active={x.active} style="width:{(x.years / MAX) * 100}%; --c:{x.era.ink}"></span>
-            <span class="yrs" style="left:{(x.years / MAX) * 100}%">{x.years === 1 ? $t('lfYear1') : $t('lfYears', { n: x.years })}</span>
+            <span class="yrs" style="inset-inline-start:{(x.years / MAX) * 100}%">{$yrs(x.years)}</span>
           </span>
         </li>
       {/each}
@@ -73,7 +73,7 @@
       {#if hot}
         <figure class="preview">
           <img src={$noteSrc(hot.n, imgOf(hot.n))} alt="" />
-          <figcaption><b>{$money(hot.n.Value)} · {hot.start}</b><br />{$pick(hot.n.ObserveInEnglish, hot.n.ObserveInArabic)} · {hot.years === 1 ? $t('lfYear1') : $t('lfYears', { n: hot.years })}{hot.active ? ` · ${$t('lfStill')}` : ''}</figcaption>
+          <figcaption><b>{$money(hot.n.Value)} · {hot.start}</b><br />{$pick(hot.n.ObserveInEnglish, hot.n.ObserveInArabic)} · {$yrs(hot.years)}{hot.active ? ` · ${$t('lfStill')}` : ''}</figcaption>
         </figure>
       {:else}
         <div class="fact"><span class="tag">{$t('lfLongest')}</span><p>{@html $t('lfLongTxt')}</p></div>
@@ -82,7 +82,7 @@
       <div class="fact">
         <span class="tag">{$t('lfAvg')}</span>
         {#each avg as e}
-          <div class="avg"><span>{$t(e.key)}</span><span class="mini" dir="ltr"><i style="width:{(e.v / MAX) * 100}%; background:{e.ink}"></i></span><b>{e.v === 1 ? $t('lfYear1') : $t('lfYears', { n: e.v })}</b></div>
+          <div class="avg"><span>{$t(e.key)}</span><span class="mini"><i style="width:{(e.v / MAX) * 100}%; background:{e.ink}"></i></span><b>{$yrs(e.v)}</b></div>
         {/each}
         <small>{$t('lfAvgNote')}</small>
       </div>
@@ -93,10 +93,10 @@
 <NoteModal bind:open={showModal} bind:note={selected} notes={modalNotes} colors={COLORS} eras={ERAS} lastYear={NOW} />
 
 <style>
-  .lf { font-family: Quicksand, Vazirmatn, sans-serif; color: #3D2A22; }
+  .lf { font-family: Quicksand, Tajawal, sans-serif; color: #3D2A22; }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .8rem; }
   .sort { display: inline-flex; gap: .2rem; padding: .2rem; border-radius: 999px; background: #EFE6DA; }
-  .sort button { font: 700 .8rem Quicksand, Vazirmatn, sans-serif; color: #4D6473; background: none; border: none; border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
+  .sort button { font: 700 .8rem Quicksand, Tajawal, sans-serif; color: #4D6473; background: none; border: none; border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
   .sort button.on { background: #FFFFFF; color: #1E3F5C; box-shadow: 0 1px 4px rgba(61, 42, 34, .18); }
   .legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; font-weight: 600; color: #4D6473; }
   .legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-inline-end: .3rem; vertical-align: -.1rem; }
@@ -112,9 +112,11 @@
   .who { overflow: hidden; text-overflow: ellipsis; color: #3D2A22; }
   .span { margin-inline-start: auto; color: #8A7A6B; font-size: .7rem; }
   .track { position: relative; height: 14px; }
-  .bar { position: absolute; inset-block: 0; left: 0; border-radius: 3px; background: var(--c); opacity: .85; }
+  .bar { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 3px; background: var(--c); opacity: .85; }
   .bar.active { background: repeating-linear-gradient(135deg, var(--c) 0 4px, color-mix(in srgb, var(--c) 45%, transparent) 4px 8px); }
-  .yrs { position: absolute; top: -1px; margin-left: .35rem; font-size: .7rem; font-weight: 700; color: #6B5D50; white-space: nowrap; }
+  .yrs { position: absolute; top: -1px; margin-inline-start: .35rem; font-size: .7rem; font-weight: 700; color: #6B5D50; white-space: nowrap; }
+  /* stripes lean the other way when the bars grow from the right */
+  :global([dir="rtl"]) .bar.active { background: repeating-linear-gradient(45deg, var(--c) 0 4px, color-mix(in srgb, var(--c) 45%, transparent) 4px 8px); }
 
   .side { position: sticky; top: 1rem; display: grid; gap: .7rem; }
   .fact, .preview { margin: 0; padding: .8rem .9rem; border-radius: 12px; background: rgba(140, 77, 63, .05); border: 1px solid #E6DCCF; }

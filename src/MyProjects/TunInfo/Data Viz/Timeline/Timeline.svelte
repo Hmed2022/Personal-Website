@@ -571,7 +571,7 @@
 	}
 
 	p, h3,h4{
-		font-family: Quicksand, Vazirmatn;
+		font-family: Quicksand, Tajawal;
 	}
 
 	h3 {
@@ -598,7 +598,7 @@
   }
 
 .items{
-		font-family: Quicksand, Vazirmatn;
+		font-family: Quicksand, Tajawal;
 		font-size:1em;
 		margin:0
 	}

@@ -40,11 +40,14 @@
 		const t = tile || Math.max(3, Math.min(5, Math.floor(width / cols)));
 		shown = { cols, tile: t };
 		mosaic.resize(cols, ROWS, t);
-		mosaic.paint(composeScene({ mosque: cropped, cols, rows: ROWS, cx: 0 }));
+		// no sky: sky tiles are left empty, so the building stands on the page's own tiles
+		const scene = composeScene({ mosque: cropped, cols, rows: ROWS, cx: 0 });
+		const grid = cropped.draw();
+		mosaic.paint((c, r) => (grid[r][c] === 'S' ? null : scene(c, r)));
 	}
 
 	onMount(() => {
-		mosaic = new Mosaic(canvas, { grout: '#0a1630', gapRatio: 0.09 });
+		mosaic = new Mosaic(canvas, { grout: '#0a1630', gapRatio: 0.09, transparent: true });
 		draw();
 		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			timer = setInterval(() => { if (mosaic) { mosaic.idleFlip(); mosaic.kick(); } }, 700 + Math.random() * 500);
