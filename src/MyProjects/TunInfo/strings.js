@@ -544,6 +544,8 @@ export default {
 	// ---------- sources ----------
 	srcMusic: { en: 'Music', ar: 'الموسيقى' },
 	srcMusic1: { en: "Background music by <b>Azaiez Yacine</b>, played from SoundCloud: <a href=\"https://soundcloud.com/y-a-1/massyles\" target=\"_blank\" rel=\"noopener\">Massyles</a>, <a href=\"https://soundcloud.com/y-a-1/azaiez-yacine-bab-lemdina\" target=\"_blank\" rel=\"noopener\">Bab Lemdina</a>, <a href=\"https://soundcloud.com/y-a-1/echoes\" target=\"_blank\" rel=\"noopener\">Echoes</a>, <a href=\"https://soundcloud.com/y-a-1/forgiveness\" target=\"_blank\" rel=\"noopener\">Forgiveness</a>, <a href=\"https://soundcloud.com/y-a-1/azaiez-yacine-another-train\" target=\"_blank\" rel=\"noopener\">Another Train</a>. More of his music on <a href=\"https://soundcloud.com/y-a-1\" target=\"_blank\" rel=\"noopener\">his SoundCloud page</a>.", ar: '' },
+	musicHint: { en: 'Some Tunisian music to go with it. Mute it here', ar: 'شويّة موسيقى تونسية معاها… سكّتها من هنا' },
+	musicHintOff: { en: 'Turn on some Tunisian music', ar: 'شغّل شويّة موسيقى تونسية' },
 	musicMute: { en: 'Mute the music', ar: 'سكّت الموسيقى' },
 	musicPlay: { en: 'Play the music', ar: 'شغّل الموسيقى' },
 	hSources: { en: 'Sources and Method', ar: 'المصادر والطريقة' },

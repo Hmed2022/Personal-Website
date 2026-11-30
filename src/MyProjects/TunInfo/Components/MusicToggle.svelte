@@ -5,7 +5,7 @@
   // When a song starts, its title shows beside the button until the reader scrolls (or a few seconds pass).
   import { onMount, onDestroy } from 'svelte';
   import { fade, fly } from 'svelte/transition';
-  import { t } from '../i18n.js';
+  import { t, isAr } from '../i18n.js';
 
   const ARTIST = 'Azaiez Yacine';
   // SoundCloud track ids (from soundcloud.com/oembed)
@@ -57,20 +57,30 @@
   // scrolling hides it (ignoring the first moment, so a scroll already under way doesn't hide it instantly)
   function onScroll() { if (showTitle && Date.now() - shownAt > 800) showTitle = false; }
 
-  // first interaction anywhere on the page starts the music
-  let started = false;
-  function firstGesture() {
-    if (started) return;
+  // ---- the handwritten "music / mute it here" note with an arrow, until the reader scrolls on or uses the button ----
+  let hint = true;
+  function hintScroll() { if (hint && window.scrollY > 160) hint = false; }
+
+  // The music tries to start as soon as the page opens. Most browsers block sound until the reader does something,
+  // so if it didn't start, the first click / tap / key press anywhere on the page starts it.
+  let started = false;     // the reader has interacted
+  let everPlayed = false;  // a song has actually played
+  function firstGesture(e) {
+    if (e?.target?.closest?.('.music')) return;   // the speaker button handles its own press (see toggle)
     started = true;
-    removeGesture();
+    if (everPlayed) { removeGesture(); return; }
     if (!muted) play();
   }
   const EVENTS = ['pointerdown', 'keydown'];
   const removeGesture = () => EVENTS.forEach((e) => window.removeEventListener(e, firstGesture, true));
 
   function toggle() {
-    started = true; removeGesture();
+    started = true;
+    // nothing has played yet (the browser blocked it): the first press starts the music instead of muting it
+    if (!muted && !everPlayed) { hint = false; play(); return; }
+    removeGesture();
     muted = !muted; save();
+    hint = false;
     if (muted) { pause(); showTitle = false; }
     else { shownFor = -1; play(); }        // unmuting shows the title again
   }
@@ -78,21 +88,23 @@
   onMount(async () => {
     EVENTS.forEach((e) => window.addEventListener(e, firstGesture, true));
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', hintScroll, { passive: true });
+    hintScroll();
     try { await loadApi(); } catch (e) { return; }   // SoundCloud unreachable: the button just stays idle
     widget = window.SC.Widget(frame);
     const E = window.SC.Widget.Events;
     widget.bind(E.READY, () => {
       ready = true;
       widget.setVolume(VOLUME);
-      if (started && !muted) play();   // the reader clicked before the player had loaded
+      if (!muted) play();   // try right away (works where the browser allows it, or if the reader already clicked)
     });
-    widget.bind(E.PLAY, () => { playing = true; if (!muted) announce(); });
+    widget.bind(E.PLAY, () => { playing = true; if (!everPlayed) { everPlayed = true; removeGesture(); } if (!muted) announce(); });
     widget.bind(E.PAUSE, () => (playing = false));
     widget.bind(E.FINISH, () => { playing = false; next(); });
   });
   onDestroy(() => {
     clearTimeout(hideTimer);
-    if (typeof window !== 'undefined') { removeGesture(); window.removeEventListener('scroll', onScroll); }
+    if (typeof window !== 'undefined') { removeGesture(); window.removeEventListener('scroll', onScroll); window.removeEventListener('scroll', hintScroll); }
     try { widget?.pause(); } catch (e) { /* gone */ }
   });
 
@@ -104,6 +116,12 @@
 <iframe bind:this={frame} class="sc" src={SRC} title={`${ARTIST} · SoundCloud`} allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>
 
 <div class="music-wrap">
+  {#if hint}
+    <div class="hint" class:ar={$isAr} lang={$isAr ? 'ar-TN' : 'en'} dir="ltr" aria-hidden="true" out:fade={{ duration: 400 }}>
+      <span dir={$isAr ? 'rtl' : 'ltr'}>{muted ? $t('musicHintOff') : $t('musicHint')}</span>
+      <svg class="arrow" viewBox="0 0 40 46"><path d="M30 3 C 12 8, 5 22, 11 40" /><path d="M5 33 L 11 41 L 18 35" /></svg>
+    </div>
+  {/if}
   <button type="button" class="music" class:on aria-pressed={!muted} on:click={toggle}
           aria-label={label} title={`${label} · ${TRACKS[at].title}, ${ARTIST}`}>
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -127,6 +145,12 @@
 <style>
   .sc { position: fixed; width: 1px; height: 1px; left: -10px; bottom: 0; border: 0; opacity: 0; pointer-events: none; }
   .music-wrap { position: fixed; left: 1rem; bottom: 5.6rem;   /* above the title's bottom band, which sits near the foot of the screen */ z-index: 900; display: flex; align-items: center; gap: .5rem; }
+  /* handwritten note above the button, its arrow curling down onto it */
+  .hint { position: absolute; left: .3rem; bottom: calc(100% + .1rem); width: max-content; max-width: 15rem; pointer-events: none;
+    display: flex; flex-direction: column; align-items: flex-start; color: #B5523B; transform: rotate(-3deg); transform-origin: 0 100%; }
+  .hint span { font: 600 1.25rem/1.15 Caveat, 'Segoe Print', cursive; padding-inline-start: 1.6rem; }
+  .hint.ar span { font: 400 1.05rem/1.5 'FF Yaseer', 'Tajawal', sans-serif; padding-inline-start: 1.6rem; }
+  .hint .arrow { width: 2.1rem; height: auto; margin: -.1rem 0 0 .1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .music {
     flex: 0 0 auto; width: 2.6rem; height: 2.6rem; padding: 0; display: grid; place-items: center;
     border-radius: 50%; border: 1px solid #E6DCCF; background: rgba(255, 251, 244, .95); color: #4D6473; cursor: pointer;
@@ -159,5 +183,6 @@
     .music { width: 2.2rem; height: 2.2rem; }
     svg { width: 1.1rem; height: 1.1rem; }
     .now { font-size: .72rem; padding: .3rem .65rem; }
+    .hint span { font-size: 1.05rem; } .hint.ar span { font-size: .9rem; } .hint .arrow { width: 1.7rem; }
   }
 </style>
