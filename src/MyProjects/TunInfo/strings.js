@@ -107,16 +107,16 @@ export default {
 	pSizeNote: { en: "And why are the new notes all <b>different sizes</b>? Some of the old ones barely fit in my binder pockets.", ar: 'وعلاش الوراق الجديدة الكل <b>قياساتها مختلفة</b>؟ فمّا منهم القدم بالسيف يدخلو في جيوب الكلاسور متاعي.' },
 	pSizeDali: { en: "<b>For your fingers.</b> Back in the days of gold coins, bigger meant worth more. Paper money doesn't need that, and for a while ours ignored it completely: the biggest note ever was a <b>10 dinars</b>, bigger than the 20, and the smallest was a <b>5 dinars</b>, smaller than the ½ and the 1. After Bourguiba, size started to follow value again, so you can tell the notes apart by touch, without even looking.", ar: '<b>من أجل أصابعك.</b> في زمن القطع الذهبية، كان الأكبر يعني الأغلى. العملة الورقية لا تحتاج إلى ذلك، وقد تجاهلته عملتنا تمامًا لفترة: أكبر ورقة على الإطلاق كانت <b>10 دنانير</b>، أكبر من العشرين، وأصغرها <b>5 دنانير</b>، أصغر من نصف الدينار والدينار. وبعد بورقيبة صار الحجم يتبع القيمة من جديد، فتميّز الأوراق باللمس دون أن تنظر.' },
 	nbSortNudge: { en: "You're not going to sort them? I can't think with this mess. Sort them, then ask me anything.", ar: 'موش باش ترتّبهم؟ ما نجّمش نخمّم في هالفوضى. رتّبهم، ومبعد اسألني على اللي تحبّ.' },
-	nbSkip: { en: "Don't sort them, don't sort them… Ask your questions before I light another one.", ar: 'ما ترتّبهمش، ما ترتّبهمش… اسأل أسئلتك قبل ما نشعل سيڨارو أخرى.' },
+	nbSkip: { en: "Don't sort them, don't sort them… Ask your questions before I light another one.", ar: 'ما تحبّش ترتّبهم؟ كيما تحب… قولّي شنوّة تحب نفسّرلك مادامني شعّلت سيقارو.' },
 	nbTitle: { en: 'My questions for Dali', ar: 'أسئلتي لدالي' },
-	nbHint: { en: 'Pick one, any order. He has an answer for everything.', ar: 'اختار واحد، كيف ما تحبّ. عندو جواب على كل شي.' },
+	nbHint: { en: 'Pick one, any order. He has an answer for everything.', ar: 'اختار واحد، كيف ما تحبّ.' },
 	nbBye: { en: 'Thanks, Dali! I think I get it now.', ar: 'يعيشك يا دالي! نظنّ فهمت توّة.' },
 	nbNext: { en: 'Next question', ar: 'السؤال اللي بعدو' },
 	nbBack: { en: 'Back to my notebook', ar: 'نرجع للكرّاس متاعي' },
 	nbBackBinder: { en: 'Back to the binder', ar: 'نرجع للكلاسور' },
 	nbT_dictator: { en: 'the three eras', ar: 'التلاثة عهود' },
-	nbDictatorNote: { en: "You can feel the <b>change of rulers</b> reflected on the notes, the <b>first two</b> especially.", ar: 'تحسّ <b>بتبدّل الحكّام</b> على الوراق، خاصة <b>الزوز الأوّلين</b>.' },
-	nbDictator: { en: "<b>You've got a good eye.</b> Habib Bourguiba led us from independence until 1987, when Ben Ali pushed him aside. Ben Ali then ruled until the revolution of 2011. So your notes have <b>three eras</b>, and each one has its own faces, colours and symbols:", ar: '<b>عينك ثاقبة.</b> قادنا الحبيب بورقيبة منذ الاستقلال حتى 1987، حين أزاحه بن علي. ثم حكم بن علي حتى ثورة 2011. لذلك لأوراقك <b>ثلاثة عهود</b>، ولكل منها وجوهه وألوانه ورموزه:' },
+	nbDictatorNote: { en: "You can feel the <b>change of rulers</b> reflected on the notes, the <b>first two</b> especially.", ar: 'تعرف، كي تحط الأوراق الكلّ قدّامك، تنجّم تشوف إلّي على القليل <b>زوز رؤساء</b> في تونس.' },
+	nbDictator: { en: "<b>You've got a good eye.</b> Habib Bourguiba led us from independence until 1987, when Ben Ali pushed him aside. Ben Ali then ruled until the revolution of 2011. So your notes have <b>three eras</b>, and each one has its own faces, colours and symbols:", ar: '<b>صحّيت…</b> الحبيب بورقيبة كان الرئيس من الاستقلال حتى 1987، وقتها بن علي جاء و عمل إنقلاب. ثم حكم حتى ثورة 2011. هاكا علاش تنجّم تشوف في الأوراق كي ترتّبهم <b>ثلاثة عهود</b>، وكل وحدة فيها وجوه وألوان ورموز مختلفين:' },
 	nbT_purple: { en: 'Ben Ali and the purple notes', ar: 'بن علي والوراق الموف' },
 	nbT_eras: { en: 'the French on the back', ar: 'الفرنسي في الضهر' },
 	nbT_vivid: { en: 'the colours', ar: 'الألوان' },
@@ -173,7 +173,7 @@ export default {
 	srTitle: { en: 'Your notes, sorted by date and by value', ar: 'وراقك، مرتّبين بالتاريخ وبالقيمة' },
 	srLede: {
 		en: 'Each row is a value, from ½ dinar to 50 dinars, and each bar is one note, from the year it was issued to the year it was withdrawn.',
-		ar: 'كل صفّ قيمة، من نصف دينار إلى 50 دينارًا، وكل شريط ورقة نقدية، من سنة إصدارها إلى سنة سحبها.'
+		ar: 'كل صفّ قيمة، من نصف دينار إلى 50 دينارًا، وكل مستطيل ورقة نقدية، من سنة إصدارها إلى سنة سحبها.'
 	},
 	srNotice: {
 		en: "You've sorted all {n} banknotes issued since 1958. Now drag the year and watch the faces, the colours and the gaps. Do you see a pattern? Three times, the notes <b>change course</b>.",
@@ -189,7 +189,7 @@ export default {
 	},
 	tlLede: {
 		en: 'Each bar is a banknote, from the year it was issued to the year it was withdrawn. Drag the year to see what was in a Tunisian wallet, or press play.',
-		ar: 'كل شريط ورقةٌ نقدية، من سنة إصدارها إلى سنة سحبها. اسحب السنة لترى ما كان في محفظة التونسيين، أو اضغط على زر التشغيل.',
+		ar: 'كل شريط ورقةٌ نقدية، من سنة إصدارها إلى سنة سحبها.',
 	},
 	tlNumEast: { en: 'Value in Eastern Arabic numerals: ٥', ar: 'القيمة بالأرقام المشرقية: ٥' },
 	tlNumWest: { en: 'Reprint with Western Arabic numerals: 5', ar: 'عاودو طبعوها بالأرقام اللي نكتبو بيها: 5' },
@@ -199,10 +199,11 @@ export default {
 	tlPlay: { en: 'Play through the years', ar: 'شغّل عبر السنين' },
 	tlPause: { en: 'Pause', ar: 'وقّف' },
 	tlYear: { en: 'Year', ar: 'العام' },
-	tlWallet: { en: 'In a Tunisian wallet in', ar: 'في بورطفاي تونسي عام' },
+	tlWallet: { en: 'In a Tunisian wallet in', ar: 'شنوّة تنجّم تلقى في ستوش التونسي عام' },
 	tlInCirc: { en: '{n} notes in circulation', ar: '{n} ورقة متداولة' },
 	tlInCirc1: { en: '1 note in circulation', ar: 'ورقة وحدة متداولة' },
 	tlIssued: { en: 'banknotes issued', ar: 'ورقة نقدية خرجت' },
+	tlIssuedFew: { en: 'banknotes issued', ar: 'أوراق نقدية خرجت' },   // Arabic: 10 or fewer take the plural (7 أوراق), more take the singular (24 ورقة)
 	tlStatusIn: { en: 'In circulation', ar: 'متداولة' },
 	tlWithdrawn: { en: 'Withdrawn {y}', ar: 'تنحّات عام {y}' },
 	tlWorth: { en: 'Worth in US dollars', ar: 'قدّاش تسوى بالدولار' },
@@ -214,7 +215,7 @@ export default {
 	st0Title: { en: 'Habib Bourguiba Era', ar: 'وقت الحبيب بورقيبة' },
 	st0Text: {
 		en: "<b>Depends who you ask.</b> To some, <b>Habib Bourguiba</b> was a <b>dictator</b>: one party, opponents jailed or exiled, and president for life from 1975. To others, including my grandma, he was the <b>father of the nation</b>: he led the fight for independence, won in 1956, gave women rights no other Arab country had (the <a href=\"https://en.wikipedia.org/wiki/Code_of_Personal_Status_in_Tunisia\" target=\"_blank\" rel=\"noopener\">Personal Status Code</a>, the same year), and built schools and clinics across the country. He truly believed only he could lift Tunisia off the ground. Honestly? I feel like he was <b>a bit of both</b>. Either way, he is on all <b>24 notes</b> of his time, and nobody else is. Put them in order and you can watch him get older. And look closely: every other face on our money has its <b>name printed</b> next to it. <b>Not his.</b> Who would need to be told?",
-		ar: '<b>يتوقّف ذلك على من تسأل.</b> عند البعض، كان <b>الحبيب بورقيبة</b> دكتاتورًا: حزب واحد، ومعارضون في السجون أو المنفى، ورئاسة مدى الحياة منذ 1975. وعند آخرين، كان أبا الأمة: قاد معركة الاستقلال حتى نالته تونس سنة 1956، ومنح المرأة حقوقًا لم يمنحها أي بلد عربي آخر (مجلة الأحوال الشخصية، في السنة نفسها)، وبنى المدارس والمستوصفات في كل أنحاء البلاد. كان مؤمنًا حقًّا بأنه وحده قادر على النهوض بتونس. بصراحة؟ كان شيئًا من الاثنين. وفي كل الأحوال، هو على كل <b>الأوراق الثلاث والعشرين</b> في عهده، ولا أحد غيره. رتّبها وسترى صورته تكبر في السن.',
+		ar: '<b>إنتِ و شكون تسأل.</b> فمّا عباد يشوفو <b>الحبيب بورقيبة</b> <b>دكتاتور</b>: حزب واحد، و إلّي يعارضوه إمّا في الحبس أو المنفى، ورئاسة مدى الحياة منذ 1975. وعند عباد أخرين، كان <b>الأب للشعب و الأمّة</b>: قاد معركة الاستقلال حتى خذاتها تونس سنة 1956، ومنح المرا التونسية حقوقًا لم يمنحها أي بلد عربي آخر (<a href="https://ar.wikipedia.org/wiki/%D9%85%D8%AC%D9%84%D8%A9_%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9" target="_blank" rel="noopener">مجلة الأحوال الشخصية</a>، في العام نفسو)، وبنى المدارس والمستوصفات في كل أنحاء البلاد و خرجّها مل الوسخ و الرّجعية إلّي كانت فيه. كان مؤمنًا حقًّا بأنه وحده قادر على النهوض بتونس. بصراحة، أنا مخلطتش عليه، أما نحس إلّي كان <b>الزّوز</b>. وفي كل الأحوال، هو على كل <b>الأوراق الثلاث والعشرين</b> في عهده و حد اخر غيرو.',
 	},
 	st0Fig1: { en: "<b>5</b> portraits of 'young' Bourguiba", ar: '<b>5</b> تصاور لبورقيبة «الصغير»' },
 	st0Fig2: { en: "<b>19</b> portraits of 'old' Bourguiba", ar: '<b>19</b> تصويرة لبورقيبة «الكبير»' },
@@ -222,17 +223,17 @@ export default {
 	st1Ask: { en: 'What happened in 1987? Did Bourguiba die? His face is gone from the notes.', ar: 'شنوّة صار في 1987؟ بورقيبة مات؟ وجهو تنحّى من الوراق.' },
 	st1Text: {
 		en: "<b>No, he lived until 2000.</b> He had made himself president for life, until the <b>coup of 7 November 1987</b> put <b>Zine El Abidine Ben Ali</b> in his place. Ben Ali took Bourguiba's face off the notes and put historical figures on them instead, to look less like one-man rule. Not everyone was convinced: the notes turned <mark class=\"purple\">purple</mark>, the colour of his party, the RCD <a href=\"https://en.wikipedia.org/wiki/Democratic_Constitutional_Rally\" target=\"_blank\" rel=\"noopener\">(Democratic Constitutional Rally)</a>, and the backs celebrated 7 November. I'll show you the banknotes later.",
-		ar: '<b>لا، عاش حتى سنة 2000.</b> كان قد جعل نفسه رئيسًا مدى الحياة، إلى أن جاء <b>انقلاب السابع من نوفمبر 1987</b> <b>بزين العابدين بن علي</b> مكانه. أزال بن علي وجه بورقيبة من الأوراق ووضع مكانه شخصيات تاريخية، كي لا يبدو الحكم حكم رجل واحد. لكن لم يقتنع الجميع: فقد صارت الأوراق <mark class="purple">بنفسجية</mark>، بلون حزبه <a href="https://ar.wikipedia.org/wiki/التجمع_الدستوري_الديمقراطي" target="_blank" rel="noopener">(التجمّع الدستوري الديمقراطي)</a>، واحتفت ظهورها بالسابع من نوفمبر. سنعود إلى ذلك لاحقًا.',
+		ar: '<b>لا، بورقيبة عاش حتى عام 2000.</b> حط روحو رئيس مدى الحياة، حتّى كي جاء <b>انقلاب السابع من نوفمبر 1987</b> <b>بزين العابدين بن علي</b> (التحوّل المبارك كيما كان يحبّ يعيّطلو) في بلاصتو. نحّى بن علي وجه بورقيبة من الأوراق و حط في بلاصتو شخصيات تاريخية، بش ينحّي صورة حكم رجل واحد. أما مش لعباد الكلّ إقتنعت بعد مدّة: خاتر الأوراق ولّاو <mark class="purple">بنفسجية</mark>، بلون حزبه <a href="https://ar.wikipedia.org/wiki/التجمع_الدستوري_الديمقراطي" target="_blank" rel="noopener">(التجمّع الدستوري الديمقراطي)</a>، و من وراهم سبعة نوفمبر. أتو نوّرهملك الأوراق إلّي نحكي عليهم مبعد.',
 	},
 	st1Note: {
 		en: 'Inflation led to the discontinuation of the <b>0.5 TND and 1 TND</b> as notes (they became coins), while higher denominations like <b>30 TND and 50 TND</b> were introduced to meet economic demands.',
 		ar: 'أدّى التضخّم إلى سحب ورقتَي <b>نصف الدينار والدينار</b>، بينما أُدخلت فئات أعلى مثل <b>30 و50 دينارًا</b> لتلبية حاجات الاقتصاد.',
 	},
-	st2Title: { en: 'Post Revolution Era', ar: 'بعد الثورة' },
-	st2Ask: { en: 'In 2011 new notes show up and the purple starts to disappear. That was your revolution, right? The one you keep telling me about?', ar: 'في 2011 تظهر أوراق جديدة ويبدأ البنفسجي في الاختفاء. هذه ثورتكم، صحيح؟ التي لا تكفّ عن الحديث عنها؟' },
+	st2Title: { en: 'Post Revolution Era', ar: 'بعد الثورة (ثورة الياسمين أو الربيع العربي)' },
+	st2Ask: { en: 'In 2011 new notes show up and the purple starts to disappear. That was your revolution, right? The one you keep telling me about?', ar: 'في 2011 تظهر أوراق جديدة ويبدأ يتنحّى البنفسجي. هذي ثورتكم، صحيح؟ إلّي نهار كامل تحكيلي علاها؟' },
 	st2Text: {
 		en: "<b>Yes! Good memories, those were the days.</b> On <b>14 January 2011</b> Ben Ali was gone. Before that, even YouTube was banned; after it, we could finally say what we wanted. Super fun times. And the money changed with the country, step by step. First the purple and the 7 November symbols went. Then came the people who shaped modern Tunisia, leaders, national heroes and change-makers, not just figures from the distant past.",
-		ar: '<b>نعم! ذكريات جميلة، يا لها من أيام.</b> في <b>14 جانفي 2011</b> رحل بن علي. قبلها كان حتى يوتيوب محجوبًا، وبعدها صار بإمكاننا أخيرًا أن نقول ما نريد. أيام ممتعة جدًا. وتغيّرت العملة مع البلاد خطوة بخطوة. اختفى أولًا البنفسجي ورموز السابع من نوفمبر. ثم جاء من صنعوا تونس الحديثة، قادة وأبطال وطنيون وصنّاع تغيير، لا شخصيات الماضي البعيد وحدها.',
+		ar: '<b>إيييه، يا حسرة!</b> في <b>14 جانفي 2011</b> بن علي مشى للسعودية و خرج مل البلاد. قبلها كان حتى اليوتيوب مسكّر، وبعدها ولّات عنّا حريّة التّعبير. وتغيّرت العملة مع البلاد بالشويّة بالشويّة. أوّل حاجة، تنحّى البنفسجي ورموز السابع من نوفمبر. و مبعد زادو إلّي صنعوا تونس الحديثة، قادة وأبطال وطنيون وصنّاع تغيير، مش شخصيات الماضي البعيد وحدها.',
 	},
 	st2Note: {
 		en: 'The <b>30 TND</b> note was discontinued due to its low circulation and popularity among users.',
@@ -240,7 +241,7 @@ export default {
 	},
 	st2Fig: {
 		en: 'Look at the 2020 10 dinars: <b>Dr. Tawhida Ben Cheikh</b>. Only the second woman on a Tunisian note, after the Carthaginian queen Elissa (Dido) on the 2005 10 dinars, and the <b>first Arab woman</b> on a banknote. It came out during COVID-19, as a tribute to Tunisian women, and especially the health workers.',
-		ar: 'انظر إلى ورقة 10 دنانير لسنة 2020: <b>الدكتورة توحيدة بن الشيخ</b>. ثاني امرأة فقط على ورقة تونسية، بعد الملكة القرطاجية عليسة (ديدون) على ورقة 10 دنانير لسنة 2005، و<b>أول امرأة عربية</b> على ورقة نقدية. صدرت أثناء جائحة كوفيد-19، تكريمًا للمرأة التونسية ولعاملي الصحة.',
+		ar: 'شوف ورقة 10 لاف متع 2020: <b>الدكتورة توحيدة بن الشيخ</b>. ثاني امرأة على ورقة تونسية، بعد الملكة القرطاجية عليسة (ديدون) على ورقة 10 لاف متع 2005، و<b>أول امرأة عربية</b> على ورقة نقدية. خرجت وقت كوفيد-19، تكريمًا للمرأة التونسية ولعاملي الصحة.',
 	},
 
 	// ---------- changes between eras ----------
@@ -515,8 +516,8 @@ export default {
 	hLife: { en: 'How Long Does a Note Last?', ar: 'قدّاش تعيش الورقة؟' },
 	pLife: { en: 'Some notes stayed in Tunisian wallets for a generation; others were gone within a few years. Each bar is one note, from the year it was issued to the year it was withdrawn.', ar: 'بقيت بعض الأوراق في محافظ التونسيين جيلًا كاملًا، بينما اختفت أخرى في غضون سنوات قليلة. كل شريط ورقةٌ واحدة، من سنة إصدارها إلى سنة سحبها.' },
 	lfSort: { en: 'Sort by', ar: 'رتّب حسب' },
-	lfByLen: { en: 'Longest first', ar: 'الأطول الأوّل' },
-	lfByYear: { en: 'Year of issue', ar: 'عام الخروج' },
+	lfByLen: { en: 'Longest first', ar: 'من الأكثر مدّة' },
+	lfByYear: { en: 'Year of issue', ar: 'من الأقدم' },
 	lfStill: { en: 'still in circulation', ar: 'مازالت متداولة' },
 	lfYears: { en: '{n} years', ar: '{n} عام' },
 	lfYear1: { en: '1 year', ar: 'عام واحد' },
@@ -541,6 +542,10 @@ export default {
 	chRead: { en: '{p}% read', ar: 'قريت {p}%' },
 
 	// ---------- sources ----------
+	srcMusic: { en: 'Music', ar: 'الموسيقى' },
+	srcMusic1: { en: "Background music by <b>Azaiez Yacine</b>, played from SoundCloud: <a href=\"https://soundcloud.com/y-a-1/massyles\" target=\"_blank\" rel=\"noopener\">Massyles</a>, <a href=\"https://soundcloud.com/y-a-1/azaiez-yacine-bab-lemdina\" target=\"_blank\" rel=\"noopener\">Bab Lemdina</a>, <a href=\"https://soundcloud.com/y-a-1/echoes\" target=\"_blank\" rel=\"noopener\">Echoes</a>, <a href=\"https://soundcloud.com/y-a-1/forgiveness\" target=\"_blank\" rel=\"noopener\">Forgiveness</a>, <a href=\"https://soundcloud.com/y-a-1/azaiez-yacine-another-train\" target=\"_blank\" rel=\"noopener\">Another Train</a>. More of his music on <a href=\"https://soundcloud.com/y-a-1\" target=\"_blank\" rel=\"noopener\">his SoundCloud page</a>.", ar: '' },
+	musicMute: { en: 'Mute the music', ar: 'سكّت الموسيقى' },
+	musicPlay: { en: 'Play the music', ar: 'شغّل الموسيقى' },
 	hSources: { en: 'Sources and Method', ar: 'المصادر والطريقة' },
 	srcData: { en: 'Data', ar: 'المعطيات' },
 	srcData1: { en: 'Banknote data (issue and withdrawal years, people portrayed, sizes, and each note\'s value in US dollars at issue and at withdrawal) compiled by the author from the <a href="https://numizon.com" target="_blank" rel="noopener">Numizon</a> and <a href="https://en.numista.com" target="_blank" rel="noopener">Numista</a> catalogues and, for some notes, the <a href="https://www.bct.gov.tn" target="_blank" rel="noopener">Central Bank of Tunisia</a>.', ar: 'بيانات الأوراق النقدية (سنوات الإصدار والسحب، والشخصيات المرسومة، والمقاسات، وقيمة كل ورقة بالدولار الأمريكي عند إصدارها وسحبها) جمعها الكاتب من كتالوجَي <a href="https://numizon.com" target="_blank" rel="noopener">نوميزون</a> و<a href="https://en.numista.com" target="_blank" rel="noopener">نوميستا</a>، ومن <a href="https://www.bct.gov.tn" target="_blank" rel="noopener">البنك المركزي التونسي</a> لبعض الأوراق.' },
@@ -577,7 +582,7 @@ export default {
 	daliAlt: { en: 'Dali, drawn in a blue dingri work jacket and a red chechia', ar: 'دالي، لابس دنقري أزرق وشاشية حمراء' },
 	insNoteLabel: { en: 'From my notebook', ar: 'من الكرّاس متاعي' },
 	insHow: { en: "This is <b>Dali</b>: Mohamed Ali to his mother, your Tunisian friend. Like a typical Tunisian man, he knows everything, is never wrong, and quits smoking every two months. Flip through your binder first. Further down, <b>your notebook</b> holds every question you wrote: pick any one, in any order, and he'll answer it.", ar: 'هذا <b>دالي</b>: أمّو تعيّتلو محمد علي، صاحبك التونسي. وككل راجل تونسي، يعرف كل شيء، وعمرو لا يغلط، و يبطّل الدخّان كل شهرين. شوف الكلاسور السّاعة. و اللُّوطة، فمّا <b>الأسئلة متاعك الكلّ</b>: اختار أيّ سؤال، بأي ترتيب، و خونا دالي يجاوبك.' },
-	insTimelineNote: { en: '<b>Same man</b> on every note from 1958 to 1986, just getting older. Was he <b>beloved</b> by the people?', ar: '<b>الرجل نفسه</b> على كل الأوراق من 1958 إلى 1986، يكبر في السن فقط. هل كان <b>محبوبًا</b> من الشعب؟' },
+	insTimelineNote: { en: '<b>Same man</b> on every note from 1958 to 1986, just getting older. Was he <b>beloved</b> by the people?', ar: '<b>الرّاجل نفسه</b> في كل الأوراق من 1958 إلى 1986، أصل تنجّم تشوفو يكبر في العمر. زعما الشّعب كان <b>يحبّو</b>؟' },
 	insTimeline: { en: '<b>Not at all.</b> Tunisia had poets, scholars and resistance leaders. But Habib Bourguiba ruled alone for 30 years, president for life from 1975, and only his face went on the money. In 1987 he was removed, and his face disappeared for good. A collector needs no history book to spot a one-man rule and its sudden end.', ar: '<b>أبدًا.</b> كان لتونس شعراء وعلماء وقادة مقاومة. لكن الحبيب بورقيبة حكم وحده 30 سنة، رئيسًا مدى الحياة منذ 1975، ولم يُطبع على العملة غير وجهه. وفي 1987 أُزيح عن الحكم، فاختفى وجهه إلى الأبد. لا يحتاج الهاوي إلى كتاب تاريخ ليلمح حكم الرجل الواحد ونهايته المفاجئة.' },
 	insLifeNote: { en: "The new notes don't last. My 2011 note was replaced in no time. Bad printing?", ar: 'الوراق الجديدة ما تدومش. الورقة متاعي متاع 2011 تبدّلت في رمشة عين. الطباعة خايبة؟' },
 	insLife: { en: "<b>It's not the paper.</b> Notes from the Bourguiba and Ben Ali eras lasted about 19 years. Since 2011 they last about 7. A country that redesigns its money this often is rewriting how it presents itself, and racing against inflation.", ar: '<b>ليست المشكلة في الورق.</b> دامت أوراق عهدي بورقيبة وبن علي نحو 19 سنة، أما منذ 2011 فلا تدوم سوى 7 سنوات تقريبًا. البلد الذي يعيد تصميم عملته بهذه الوتيرة يعيد كتابة صورته عن نفسه، ويسابق التضخّم.' },

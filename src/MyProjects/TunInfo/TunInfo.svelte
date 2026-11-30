@@ -33,6 +33,8 @@
     import NoteLifespans from "./Data Viz/Timeline/NoteLifespans.svelte"
     import ChapterNav from "./Components/ChapterNav.svelte"   // (floating chapter menu: removed, the notebook navigates now)
     import Notebook from "./Components/Notebook.svelte"
+    import STRINGS from "./strings.js"
+    import MusicToggle from "./Components/MusicToggle.svelte"   // background song (SoundCloud) with a mute button
     import EraStories from "./Data Viz/Timeline/EraStories.svelte"
     import TopicEnd from "./Components/TopicEnd.svelte"
     import BackToBinder from "./Components/BackToBinder.svelte"
@@ -132,6 +134,7 @@
 
 <NoteViewSwitch/>
 {#if AR_ENABLED}<LangSwitch/>{/if}
+<MusicToggle/>
 <BackToBinder/>
 <div class="tn-page" class:tn-ar={$lang === 'ar'} lang={$htmlLang} dir={$dir}>
 <div class="Title">
@@ -358,7 +361,8 @@
 
 <!-- sources: always at the end of the page -->
 <div class="prose">
-    <h3 id="ch-sources"><span>{$t('hSources')}</span></h3>
+    <!-- sources and method stay in English in both versions -->
+    <h3 id="ch-sources" lang="en" dir="ltr"><span>{STRINGS.hSources.en}</span></h3>
 </div>
 <div class="wide sources-wrap"><Sources/></div>
 

@@ -484,6 +484,8 @@
   .legend i { display: inline-block; width: .9rem; height: .9rem; border: 1.5px solid #24394D; border-radius: 3px; margin-inline-end: .3rem; vertical-align: -.15rem;
     background: repeating-linear-gradient(-48deg, var(--h) 0 2px, transparent 2px 5px); }
   .legend i.blank { background: transparent; }
+  /* the text under the map never widens the page: the map alone sets its width (same in both languages, every step) */
+  .hint, .legend { width: 0; min-width: 100%; box-sizing: border-box; }
   .hint { position: relative; margin: .3rem 0 0; font: 500 1.15rem/1.25 Caveat, 'Segoe Print', cursive; color: #1E3F5C; text-align: center; transform: rotate(-1deg); }
   :global(.tn-ar) .hint { --tn-ar-font: 'FF Yaseer', 'Tajawal', serif; font-size: 1rem; }
 

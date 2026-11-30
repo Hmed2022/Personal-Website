@@ -72,7 +72,7 @@
           <p>{@html $t(st.text)}</p>
         </div>
         <aside class="story-facts">
-          <p class="total"><span>{st.total}</span> {$t('tlIssued')}</p>
+          <p class="total"><span>{st.total}</span> {$t(st.total < 11 ? 'tlIssuedFew' : 'tlIssued')}</p>
           <ul class="counts">
             {#each VALUES as v, k}
               <li class:zero={st.counts[k] === 0}>

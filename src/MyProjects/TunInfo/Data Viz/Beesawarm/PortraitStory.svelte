@@ -95,8 +95,12 @@
   // smaller faces on the true scale, where everyone near zero is packed together
   $: rBase = small ? 9.5 : w < 760 ? 13 : 18;
   $: r = view === 2 && scaleMode === 'true' ? Math.round(rBase * 0.6) : rBase;
-  $: m = { top: 34, right: 16, bottom: 34, left: view === 2 ? (small ? 52 : 74) : 16 };
-  $: x = scaleLinear().domain([1955, 2025]).range([m.left, w - m.right]);
+  // Arabic: years run right to left, and the years-after-death axis sits on the right (margins swap sides)
+  $: rtl = $lang === 'ar';
+  $: side = view === 2 ? (small ? 52 : 74) : 16;
+  $: m = { top: 34, bottom: 34, left: rtl ? 16 : side, right: rtl ? side : 16 };
+  $: x = scaleLinear().domain([1955, 2025]).range(rtl ? [w - m.right, m.left] : [m.left, w - m.right]);
+  $: axisX = rtl ? w - m.right : m.left;   // where the y axis is
   // y scale for "years until honoured":
   //  'true'  = one linear scale (honest distances; the modern figures end up squeezed at the bottom)
   //  'zoom'  = broken axis: linear -60..150 years at the bottom, linear 500..3000 at the top, a marked gap between
@@ -203,8 +207,8 @@
 
         <!-- era bands -->
         {#each ERAS as e}
-          <rect x={x(e.from)} y={m.top - 22} width={x(e.to) - x(e.from)} height={h - m.bottom - m.top + 22} fill={e.tint} />
-          <text class="era" x={x(e.from) + 6} y={m.top - 9}>{small ? $t(e.short) : $t(e.name)}</text>
+          <rect x={Math.min(x(e.from), x(e.to))} y={m.top - 22} width={Math.abs(x(e.to) - x(e.from))} height={h - m.bottom - m.top + 22} fill={e.tint} />
+          <text class="era" x={x(e.from) + (rtl ? -6 : 6)} y={m.top - 9} text-anchor={rtl ? 'end' : 'start'}>{small ? $t(e.short) : $t(e.name)}</text>
         {/each}
 
         <!-- x axis -->
@@ -218,17 +222,17 @@
         {#if view === 2}
           <g transition:fade={{ duration: 300 }}>
             <rect x={m.left} y={yGap(0)} width={w - m.left - m.right} height={h - m.bottom - yGap(0)} class="alive" />
-            {#if scaleMode === 'zoom'}<text class="alive-label" x={w - m.right - 8} y={yGap(0) + 16}>{small ? $t('psAliveShort') : $t('psAlive')}</text>{/if}
+            {#if scaleMode === 'zoom'}<text class="alive-label" x={rtl ? m.left + 8 : w - m.right - 8} y={yGap(0) + 16} style="text-anchor:{rtl ? 'start' : 'end'}">{small ? $t('psAliveShort') : $t('psAlive')}</text>{/if}
             {#each gapTicks as tk}
               <line class="grid" x1={m.left} x2={w - m.right} y1={yGap(tk)} y2={yGap(tk)} />
-              <text class="y-label" x={m.left - 6} y={yGap(tk) + 4}>{tk < 0 ? $t('psBefore', { n: -tk }) : tk === 0 ? $t('psDeath') : tk.toLocaleString()}</text>
+              <text class="y-label" x={axisX + (rtl ? 6 : -6)} y={yGap(tk) + 4} style="text-anchor:{rtl ? 'start' : 'end'}">{tk < 0 ? $t('psBefore', { n: -tk }) : tk === 0 ? $t('psDeath') : tk.toLocaleString()}</text>
             {/each}
-            <text class="y-title" transform="translate({small ? 11 : 14} {(m.top + h - m.bottom) / 2}) rotate(-90)">{$t('psYearsAfter')}</text>
+            <text class="y-title" transform="translate({rtl ? w - (small ? 11 : 14) : (small ? 11 : 14)} {(m.top + h - m.bottom) / 2}) rotate({rtl ? 90 : -90})">{$t('psYearsAfter')}</text>
             {#if scaleMode === 'zoom'}
               <!-- axis break: the scale skips from 150 to 500 years -->
               <rect x={m.left} y={breakY - 9} width={w - m.left - m.right} height="18" class="break-band" />
-              <path class="break-zig" d={`M${m.left - 14} ${breakY - 3} l7 -6 l7 12 l7 -6`} />
-              <path class="break-zig" d={`M${m.left - 14} ${breakY + 5} l7 -6 l7 12 l7 -6`} />
+              <path class="break-zig" d={`M${axisX - (rtl ? 7 : 14)} ${breakY - 3} l7 -6 l7 12 l7 -6`} />
+              <path class="break-zig" d={`M${axisX - (rtl ? 7 : 14)} ${breakY + 5} l7 -6 l7 12 l7 -6`} />
             {/if}
           </g>
         {/if}

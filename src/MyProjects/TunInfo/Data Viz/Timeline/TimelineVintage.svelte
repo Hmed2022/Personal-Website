@@ -165,7 +165,7 @@
       const pos = {};
       lanes.forEach((l, i) => l.items.forEach((n) => {
         const w = Math.max(8, xOf(n.end) - xOf(n.Issued));
-        pos[n.id] = { x: ox + LABEL_W + xOf(n.Issued), y: oy + laneTops[i] + LANE_PAD + n.track * (BAR_H + GAP), w: Math.min(w, BAR_H * NOTE_AR), h: BAR_H };
+        pos[n.id] = { x: ox + picLeft(n), y: oy + laneTops[i] + LANE_PAD + n.track * (BAR_H + GAP), w: Math.min(w, BAR_H * NOTE_AR), h: BAR_H };
       }));
       flyers = flyers.map((f) => ({ ...f, to: pos[f.id] || f.from }));
       await sleep(FLY_MS + STAGGER + 60);
@@ -201,7 +201,7 @@
     const pos = {};
     lanes.forEach((l, i) => l.items.forEach((n) => {
       const w = Math.max(8, xOf(n.end) - xOf(n.Issued));
-      pos[n.id] = { x: ox + LABEL_W + xOf(n.Issued), y: oy + laneTops[i] + LANE_PAD + n.track * (BAR_H + GAP), w: Math.min(w, BAR_H * NOTE_AR), h: BAR_H };
+      pos[n.id] = { x: ox + picLeft(n), y: oy + laneTops[i] + LANE_PAD + n.track * (BAR_H + GAP), w: Math.min(w, BAR_H * NOTE_AR), h: BAR_H };
     }));
     const newestFirst = [...notes].sort((a, b) => b.Issued - a.Issued || b.Value - a.Value);
     flyFade = false; lifted = false;
@@ -270,6 +270,10 @@
   const LABEL_W = 56, BAR_H = 26, GAP = 4, LANE_PAD = 7;
   $: plotW = Math.max(200, width - LABEL_W);
   $: xOf = (y) => ((y - START) / (END - START)) * plotW;
+  // Arabic: the years run right to left, so everything on the horizontal chart is placed from the right edge
+  $: S = $isAr ? 'right' : 'left';
+  // left edge (in px, from the plot's left) of a note's picture at the start of its bar
+  const picLeft = (n) => { const w = Math.min(Math.max(8, xOf(n.end) - xOf(n.Issued)), BAR_H * NOTE_AR); return $isAr ? width - LABEL_W - xOf(n.Issued) - w : LABEL_W + xOf(n.Issued); };
   $: laneTops = (() => {
     const tops = []; let y = 28;                     // room for era labels
     for (const l of lanes) { tops.push(y); y += l.tracks * (BAR_H + GAP) + LANE_PAD * 2; }
@@ -309,7 +313,7 @@
     const r = plotEl.getBoundingClientRect();
     const y = vertical
       ? START + (e.clientY - r.top - HEAD_H) / PX_PER_YEAR
-      : START + ((e.clientX - r.left - LABEL_W) / plotW) * (END - START);
+      : START + ((($isAr ? r.right - e.clientX : e.clientX - r.left) - LABEL_W) / plotW) * (END - START);
     stopPlay();
     year = Math.max(1958, Math.min(LAST_DATA_YEAR, Math.round(y)));
   }
@@ -403,7 +407,7 @@
       {/each}
     </div>
     {/if}
-    <div class="year-row" dir="ltr">
+    <div class="year-row" dir={$isAr ? 'rtl' : 'ltr'}>
       <button type="button" class="play" on:click={togglePlay} aria-label={playing ? $t('tlPause') : $t('tlPlay')}>{playing ? '❚❚' : '▶'}</button>
       <input type="range" min="1958" max={LAST_DATA_YEAR} step="1" bind:value={year} on:input={stopPlay} aria-label={$t('tlYear')} />
       <span class="year-badge">{year}</span>
@@ -415,14 +419,14 @@
   <!-- (the eras are no longer split here: they are the first question in your notebook, see EraStories.svelte) -->
 
   <!-- ===================== chart ===================== -->
-  <div class="plot" dir="ltr" class:building class:early class:p-fly={phase === 'fly'} class:p-land={phase === 'land'} class:p-grow={phase === 'grow'} bind:this={plotEl} bind:clientWidth={width} on:click={pickYear}
+  <div class="plot" dir={$isAr ? 'rtl' : 'ltr'} class:rtl={$isAr} class:building class:early class:p-fly={phase === 'fly'} class:p-land={phase === 'land'} class:p-grow={phase === 'grow'} bind:this={plotEl} bind:clientWidth={width} on:click={pickYear}
        style="height:{vertical ? chartHV : chartH + 26}px">
     {#if width}
       {#if !vertical}
         <!-- era bands (only once the notes are split into eras) -->
         {#each withEras ? ERAS : [] as e}
           <div class="band" in:fade={{ duration: 500 }} class:current={currentEra === e}
-               style="left:{LABEL_W + xOf(e.from)}px; width:{xOf(Math.min(e.to, END)) - xOf(e.from)}px; height:{chartH}px; background:{e.tint}">
+               style="{S}:{LABEL_W + xOf(e.from)}px; width:{xOf(Math.min(e.to, END)) - xOf(e.from)}px; height:{chartH}px; background:{e.tint}">
             <span class="band-label">{$t(e.key)}</span>
           </div>
         {/each}
@@ -431,11 +435,11 @@
           <div class="lane-label" style="top:{laneTops[i]}px; height:{laneTops[i + 1] - laneTops[i]}px">
             <span class="swatch" style="background:{COLORS[l.value]}"></span>{label(l.value)} <small>{$t('dt')}</small>
           </div>
-          {#if i > 0}<div class="lane-rule" style="top:{laneTops[i]}px; left:{LABEL_W}px"></div>{/if}
+          {#if i > 0}<div class="lane-rule" style="top:{laneTops[i]}px; {S}:{LABEL_W}px"></div>{/if}
           {#each l.items as n (n.id)}
             {@const w = Math.max(8, xOf(n.end) - xOf(n.Issued))}
             <button type="button" class="bar" class:dim={!inCirculation(n, year)} class:ongoing={n.Active === 'Yes'}
-                    style="left:{LABEL_W + xOf(n.Issued)}px; top:{laneTops[i] + LANE_PAD + n.track * (BAR_H + GAP)}px; width:{w}px; height:{BAR_H}px; --c:{COLORS[l.value]}; --iw:{Math.min(w, BAR_H * NOTE_AR)}px; --li:{i}"
+                    style="{S}:{LABEL_W + xOf(n.Issued)}px; top:{laneTops[i] + LANE_PAD + n.track * (BAR_H + GAP)}px; width:{w}px; height:{BAR_H}px; --c:{COLORS[l.value]}; --iw:{Math.min(w, BAR_H * NOTE_AR)}px; --li:{i}"
                     on:pointerenter={(e) => showTip(e, n)} on:pointermove={moveTip} on:pointerleave={() => (tip = null)}
                     on:click|stopPropagation={() => open(n)} aria-label={`${$money(n.Value)}, ${$pick(n.ObserveInEnglish, n.ObserveInArabic)}, ${n.Issued} – ${n.Active === 'Yes' ? $t('today') : n.EndofCirculation}`}>
               {#if w > 60}<img src={$noteSrc(n, n.img)} alt="" loading="lazy" draggable="false" />{/if}
@@ -445,10 +449,10 @@
         {/each}
         <!-- year axis -->
         {#each ticks as tk}
-          <span class="tick" style="left:{LABEL_W + xOf(tk)}px; top:{chartH + 4}px">{tk}</span>
+          <span class="tick" style="{S}:{LABEL_W + xOf(tk)}px; top:{chartH + 4}px">{tk}</span>
         {/each}
         <!-- year cursor -->
-        <div class="cursor" style="left:{LABEL_W + xOf(year + 0.5)}px; height:{chartH}px"><span>{year}</span></div>
+        <div class="cursor" style="{S}:{LABEL_W + xOf(year + 0.5)}px; height:{chartH}px"><span>{year}</span></div>
 
       {:else}
         <!-- vertical: years go down, one column per denomination -->
@@ -774,8 +778,18 @@
   .bar img { height: 100%; width: auto; border-radius: 4px 0 0 4px; }
   .bar-years { font-size: .68rem; font-weight: 700; color: #FFF8EC; white-space: nowrap; }
 
+  /* Arabic: mirrored horizontal chart (positions come from the right, see S) */
+  .plot.rtl .tick:not(.v) { transform: translateX(50%); }
+  .plot.rtl .band:not(.v) { border-left: none; border-right: 1px dashed rgba(74, 46, 37, .25); }
+  .plot.rtl .band-label:not(.v) { left: auto; right: 8px; }
+  .plot.rtl .lane-label { left: auto; right: 0; }
+  .plot.rtl .lane-rule { right: auto; left: 0; }
+  .plot.rtl .bar img { border-radius: 0 4px 4px 0; }
+  .plot.rtl .bar.ongoing { background: linear-gradient(270deg, var(--c) 82%, transparent); }
+  .plot.rtl.p-fly .bar:not(.v), .plot.rtl.p-land .bar:not(.v) { clip-path: inset(0 0 0 calc(100% - var(--iw))); }
+  :global([dir="rtl"]) .flyer img { object-position: right center; }
   .tick { position: absolute; transform: translateX(-50%); font-size: .7rem; font-weight: 700; color: rgba(74, 46, 37, .7); }
-  .cursor { position: absolute; top: 0; width: 0; border-left: 2px solid #4A2E25; pointer-events: none; transition: left .15s linear, opacity .5s ease; z-index: 4; }
+  .cursor { position: absolute; top: 0; width: 0; border-left: 2px solid #4A2E25; pointer-events: none; transition: left .15s linear, right .15s linear, opacity .5s ease; z-index: 4; }
   .cursor span {
     position: absolute; bottom: -1.6rem; left: 50%; transform: translateX(-50%);
     background: #4A2E25; color: #FDF6F5; font-size: .7rem; font-weight: 800; padding: .1rem .4rem; border-radius: 4px;

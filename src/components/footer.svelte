@@ -33,7 +33,8 @@
   <div class="inner">
     <div class="brand">
       <!-- a project can put its own logo here: <Footer><MyLogo slot="logo" /></Footer> -->
-      <span class="me"><slot name="logo"><SiteLogo inline size={64} bg={t.logoBg} fill={t.logoFill} ink={t.logoInk} /></slot></span>
+      <!-- Leghreeb takes you home -->
+      <a class="me" href="/#/" aria-label="Home" title="Home"><slot name="logo"><SiteLogo inline size={64} bg={t.logoBg} fill={t.logoFill} ink={t.logoInk} /></slot></a>
       <div>
         <p class="name">Ahmed Bendaly</p>
         <p class="tag">Data stories about Tunisia, culture and sport.</p>
@@ -71,6 +72,9 @@
     display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.6rem 2.5rem;
     max-width: 1000px; margin: 0 auto;
   }
+  a.me { display: inline-flex; border-radius: 10px; transition: transform .2s; }
+  a.me:hover { transform: rotate(-4deg) scale(1.05); }
+  a.me:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .brand { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: .9rem; }
   .me { flex: 0 0 auto; display: block; line-height: 0; }
   .name { margin: 0; font-weight: 500; font-size: 1.1rem; color: var(--f-ink); }

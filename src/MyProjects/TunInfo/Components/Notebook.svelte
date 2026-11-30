@@ -52,7 +52,7 @@
 
 <style>
   .nb {
-    position: relative; max-width: 44rem; margin: 3rem auto 1.5rem; padding: 1.8rem 1.6rem 1.2rem 3.4rem; box-sizing: border-box;
+    position: relative; max-width: 44rem; margin: 3rem auto 1.5rem; padding: 1.8rem 1.6rem 1.2rem; padding-inline-start: 3.4rem; box-sizing: border-box;
     transform: rotate(-.5deg); text-align: start;
     background: repeating-linear-gradient(transparent 0 1.9rem, rgba(30, 91, 140, .22) 1.9rem calc(1.9rem + 1px)), #FFFDF6;
     background-position: 0 1.1rem;
@@ -87,5 +87,5 @@
   .ar .nb-k { font-size: .95rem; letter-spacing: 0; }
   .ar button { font-size: 1.3rem; }
   .nb.ar { transform: rotate(.5deg); }
-  @media (max-width: 640px) { .nb { margin-inline: .6rem; padding: 1.5rem 1rem 1rem 2.6rem; } .nb::before { inset-inline-start: 1.8rem; } button { font-size: 1.25rem; } }
+  @media (max-width: 640px) { .nb { margin-inline: .6rem; padding: 1.5rem 1rem 1rem; padding-inline-start: 2.6rem; } .nb::before { inset-inline-start: 1.8rem; } button { font-size: 1.25rem; } }
 </style>

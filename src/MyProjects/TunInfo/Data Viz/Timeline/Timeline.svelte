@@ -15,7 +15,7 @@
 	let hovering =false
 	let hoveredData = {
         Value: 1,
-        ObserveInArabic: "حبيب بورقيبة",
+        ObserveInArabic: "الحبيب بورقيبة",
         ObserveInEnglish: "Habib Bourguiba",
         Height: 75,
         Width: 151,

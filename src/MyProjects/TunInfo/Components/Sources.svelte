@@ -1,21 +1,23 @@
 <script>
-  // Sources and method, at the very end of the piece.
-  import { t } from '../i18n.js';
+  // Sources and method, at the very end of the piece. Always in English, in both versions.
+  import STRINGS from '../strings.js';
+  const en = (k) => STRINGS[k]?.en ?? k;
   const GROUPS = [
     { h: 'srcData', items: ['srcData1', 'srcData2', 'srcData3'] },
     { h: 'srcImages', items: ['srcImg2', 'srcImg4', 'srcImg1', 'srcImg3', 'srcImg5'] },
     { h: 'srcMethod', items: ['srcM7', 'srcM1', 'srcM2', 'srcM4', 'srcM4b', 'srcM4c', 'srcM5', 'srcM8'] },
+    { h: 'srcMusic', items: ['srcMusic1'] },
   ];
 </script>
 
-<div class="src">
+<div class="src" lang="en" dir="ltr">
   {#each GROUPS as g}
-    <section>
-      <h4>{$t(g.h)}</h4>
-      <ul>{#each g.items as k}<li>{@html $t(k)}</li>{/each}</ul>
+    <section class:full={g.h === 'srcMusic'}>
+      <h4>{en(g.h)}</h4>
+      <ul>{#each g.items as k}<li>{@html en(k)}</li>{/each}</ul>
     </section>
   {/each}
-  <p class="upd">{$t('srcUpdated')}</p>
+  <p class="upd">{en('srcUpdated')}</p>
 </div>
 
 <style>
@@ -25,5 +27,6 @@
   li { font-size: .82rem; line-height: 1.5; }
   li :global(a) { color: #1E5B8C; font-weight: 700; }
   .upd { grid-column: 1 / -1; margin: 0; font-size: .78rem; font-weight: 700; color: #8A7A6B; }
+  .full { grid-column: 1 / -1; }   /* music: one line across the bottom */
   @media (max-width: 820px) { .src { grid-template-columns: minmax(0, 1fr); } }
 </style>

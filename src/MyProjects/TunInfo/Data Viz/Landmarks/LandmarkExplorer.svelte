@@ -203,13 +203,14 @@
         <div>
           <h3>
             <label class="name-pick" title={$t('lxOther')}>
-              <span class="name-text" lang="en">{selected.name}</span>
+              <!-- Arabic: the Arabic name is the big one (the dropdown), on the right; the English one sits beside it -->
+              {#if $isAr}<span class="name-text">{selected.ar}</span>{:else}<span class="name-text" lang="en">{selected.name}</span>{/if}
               <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" /></svg>
               <select aria-label={$t('lxGov')} value={selected.name} on:change={(e) => pick(choices.find((g) => g.name === e.target.value))}>
                 {#each choices as g}<option value={g.name}>{$pickLang(g.name, g.ar)} ({g.count})</option>{/each}
               </select>
             </label>
-            <span class="ar" lang="ar" dir="rtl">{selected.ar}</span>
+            {#if $isAr}<span class="en-sub" lang="en" dir="ltr">{selected.name}</span>{:else}<span class="ar" lang="ar" dir="rtl">{selected.ar}</span>{/if}
           </h3>
           {#if selected.count}
             <p class="stats">
@@ -324,12 +325,13 @@
   /* ---- header ---- */
   .g-head h3 { margin: 0; font-family: 'Acme', Quicksand, sans-serif; font-size: 2.1rem; font-weight: 400; color: #1E3F5C; display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
   /* the governorate name is itself a dropdown: a native <select> laid invisibly over it */
-  .name-pick { position: relative; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; border-radius: 10px; padding: 0 .35rem 0 0; transition: background .15s; }
+  .name-pick { position: relative; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; border-radius: 10px; padding: 0; padding-inline-end: .35rem; transition: background .15s; }
   .name-pick:hover, .name-pick:focus-within { background: #EEF4F6; }
   .name-pick:focus-within { outline: 2px solid #1E5B8C; outline-offset: 2px; }
   .caret { width: .9rem; height: .6rem; margin-top: .2rem; fill: none; stroke: #1E5B8C; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .name-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
   .g-head .ar { font-family: 'HacenSaudi', sans-serif; font-size: 1.3rem; font-weight: 400; color: #B5523B; }
+  .g-head .en-sub { font-family: 'Acme', Quicksand, sans-serif; font-size: 1.3rem; font-weight: 400; color: #B5523B; }
   .stats { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .35rem 0 0; font-size: .9rem; color: #4D6473; }
   .stats b { font-size: 1.15rem; color: #B5523B; }
 

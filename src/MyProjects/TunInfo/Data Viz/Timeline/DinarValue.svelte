@@ -44,7 +44,14 @@
   // ---------- chart ----------
   let w = 800;
   const h = 380, m = { top: 30, right: 20, bottom: 30, left: 46 };
-  $: x = scaleLinear().domain([1956, 2024]).range([m.left, w - m.right]);
+  // Arabic: years run right to left and the dollar axis sits on the right
+  $: rtl = $isAr;
+  $: plotL = rtl ? m.right : m.left;
+  $: plotR = w - (rtl ? m.left : m.right);
+  $: x = scaleLinear().domain([1956, 2024]).range(rtl ? [plotR, plotL] : [plotL, plotR]);
+  $: S = rtl ? -1 : 1;                       // sideways offsets point the other way
+  $: A0 = rtl ? 'end' : 'start';
+  $: A1 = rtl ? 'start' : 'end';
   $: y = scaleLinear().domain([0, 2.6]).range([h - m.bottom, m.top]);
   $: path = line().x((d) => x(d.y)).y((d) => y(d.v)).curve(curveMonotoneX)(series);
   $: area = `${path} L${x(series[series.length - 1].y)},${y(0)} L${x(series[0].y)},${y(0)} Z`;
@@ -90,12 +97,12 @@
     <div class="chart" dir="ltr" bind:clientWidth={w}>
       <svg width={w} height={h} on:pointermove={move} on:pointerleave={() => (hoverYear = null)} on:click={pickYear} style="cursor:pointer" role="img" aria-label={$t('dvTitle')}>
         {#each ERAS as e}
-          <rect x={x(e.from)} y={m.top} width={x(e.to) - x(e.from)} height={h - m.top - m.bottom} fill={e.tint} />
-          <text class="era" x={x(e.from) + 6} y={m.top - 6} style="fill:{e.ink}">{$t(w < 560 ? e.short : e.key)}</text>
+          <rect x={Math.min(x(e.from), x(e.to))} y={m.top} width={Math.abs(x(e.to) - x(e.from))} height={h - m.top - m.bottom} fill={e.tint} />
+          <text class="era" x={x(e.from) + 6 * S} y={m.top - 6} text-anchor={A0} style="fill:{e.ink}">{$t(w < 560 ? e.short : e.key)}</text>
         {/each}
         {#each yTicks as v}
-          <line class="grid" x1={m.left} x2={w - m.right} y1={y(v)} y2={y(v)} />
-          <text class="ylab" x={m.left - 6} y={y(v) + 4}>${v.toFixed(v % 1 ? 1 : 0)}</text>
+          <line class="grid" x1={plotL} x2={plotR} y1={y(v)} y2={y(v)} />
+          <text class="ylab" x={rtl ? plotR + 6 : plotL - 6} y={y(v) + 4} style="text-anchor:{A1}">${v.toFixed(v % 1 ? 1 : 0)}</text>
         {/each}
         {#each xTicks as yr}<text class="xlab" x={x(yr)} y={h - 8}>{yr}</text>{/each}
         <path d={area} class="area" />
@@ -103,9 +110,9 @@
         {#each pts as p}<circle cx={x(p.y)} cy={y(p.v)} r="3" class="pt" />{/each}
         <!-- start / end labels -->
         <circle cx={x(1958)} cy={y(series[0].v)} r="6" class="end" />
-        <text class="big" x={x(1958) + 10} y={y(series[0].v) + 22}>$2.38</text>
+        <text class="big" x={x(1958) + 10 * S} y={y(series[0].v) + 22} text-anchor={A0}>$2.38</text>
         <circle cx={x(NOW)} cy={y(valueAt(NOW))} r="6" class="end" />
-        <text class="big" x={x(NOW) - 8} y={y(valueAt(NOW)) - 14} text-anchor="end">${usd(valueAt(NOW))}</text>
+        <text class="big" x={x(NOW) - 8 * S} y={y(valueAt(NOW)) - 14} text-anchor={A1}>${usd(valueAt(NOW))}</text>
         {#if hoverYear}
           <line class="cursor" x1={x(hoverYear)} x2={x(hoverYear)} y1={m.top} y2={h - m.bottom} />
           <circle cx={x(hoverYear)} cy={y(readVal)} r="5" class="hot" />
@@ -135,7 +142,7 @@
     </div>
     <div class="row">
       <span class="lbl">{$t('dvYear')}</span>
-      <input type="range" min="1958" max={NOW - 1} bind:value={year} dir="ltr" aria-label={$t('dvYear')} />
+      <input type="range" min="1958" max={NOW - 1} bind:value={year} dir={$isAr ? 'rtl' : 'ltr'} aria-label={$t('dvYear')} />
       <b class="yr">{year}</b>
     </div>
     <div class="compare">

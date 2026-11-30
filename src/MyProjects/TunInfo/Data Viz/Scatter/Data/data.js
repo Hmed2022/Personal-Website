@@ -1,7 +1,7 @@
 export default [
   {
     Value: 1,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 75,
     Width: 151,
@@ -19,7 +19,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 81,
     Width: 162,
@@ -37,7 +37,7 @@ export default [
   },
   {
     Value: 10,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 85,
     Width: 170,
@@ -55,7 +55,7 @@ export default [
   },
   {
     Value: 20,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 90,
     Width: 181,
@@ -73,7 +73,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 81,
     Width: 162,
@@ -91,7 +91,7 @@ export default [
   },
   {
     Value: 10,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 85,
     Width: 170,
@@ -109,7 +109,7 @@ export default [
   },
   {
     Value: 20,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 90,
     Width: 180,
@@ -127,7 +127,7 @@ export default [
   },
   {
     Value: 10,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 85,
     Width: 170,
@@ -415,7 +415,7 @@ export default [
   },
   {
     Value: 0.5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 75,
     Width: 138,
@@ -433,7 +433,7 @@ export default [
   },
   {
     Value: 1,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 84,
     Width: 150,
@@ -451,7 +451,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 93,
     Width: 164,
@@ -469,7 +469,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 93,
     Width: 164,
@@ -487,7 +487,7 @@ export default [
   },
   {
     Value: 0.5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 75,
     Width: 146,
@@ -505,7 +505,7 @@ export default [
   },
   {
     Value: 1,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 80,
     Width: 155,
@@ -523,7 +523,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 85,
     Width: 165,
@@ -541,7 +541,7 @@ export default [
   },
   {
     Value: 10,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 95,
     Width: 182,
@@ -559,7 +559,7 @@ export default [
   },
   {
     Value: 0.5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 70,
     Width: 140,
@@ -577,7 +577,7 @@ export default [
   },
   {
     Value: 1,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 75,
     Width: 150,
@@ -595,7 +595,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 81,
     Width: 162,
@@ -613,7 +613,7 @@ export default [
   },
   {
     Value: 0.5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 71,
     Width: 142,
@@ -631,7 +631,7 @@ export default [
   },
   {
     Value: 1,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 75,
     Width: 151,
@@ -649,7 +649,7 @@ export default [
   },
   {
     Value: 5,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 81,
     Width: 162,
@@ -667,7 +667,7 @@ export default [
   },
   {
     Value: 10,
-    ObserveInArabic: "حبيب بورقيبة",
+    ObserveInArabic: "الحبيب بورقيبة",
     ObserveInEnglish: "Habib Bourguiba",
     Height: 85,
     Width: 170,
