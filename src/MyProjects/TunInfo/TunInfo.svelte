@@ -83,11 +83,8 @@
     import Sources from "./Components/Sources.svelte"
     import Insight from "./Components/Insight.svelte"
     import { strayNote, sortedOnce, sortRequest } from "./Data Viz/Timeline/strayStore.js"
-    // never sorted? Dali nudges you (with his own sort button); keep scrolling past him and the notebook shows up anyway
-    let skipped = false, nudgeEl;
-    function checkSkip() {
-        if (!skipped && !$sortedOnce && nudgeEl && nudgeEl.getBoundingClientRect().bottom < innerHeight * 0.3) skipped = true;
-    }
+    // never sorted? Dali nudges you (with his own sort button) just above the notebook, which is always there
+    let nudgeEl;
     function sortFromNudge() {
         document.querySelector('.timeline')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         setTimeout(() => sortRequest.update((n) => n + 1), 750);
@@ -181,14 +178,13 @@
 <Insight k="insLife" note="insLifeNote" lens={['eco', 'pol']}/>
 -->
 
-{#if !$sortedOnce && !skipped}
+{#if !$sortedOnce}
 <div class="sort-nudge" bind:this={nudgeEl}>
     <Insight k="nbSortNudge"/>
     <p class="sn"><button type="button" on:click={sortFromNudge}>{$t('bdSort')}</button></p>
 </div>
 {/if}
-{#if $sortedOnce || skipped}
-<!-- ===== your notebook: pick a question, Dali answers and that part opens (one at a time, any order) ===== -->
+<!-- ===== your notebook (always shown; Dali's sort nudge sits above it until you've sorted): pick a question, Dali answers and that part opens (one at a time, any order) ===== -->
 <div bind:this={hubEl}><Insight k={$sortedOnce ? 'nbNudge' : 'nbSkip'}/><Notebook items={allRead ? TOPICS : TOPICS.filter((x) => x.id !== 'end')} {read} {open} on:pick={(e) => pick(e.detail)}/></div>
 
 {#if open === 'dictator'}
@@ -357,7 +353,6 @@
 <TopicEnd hasNext={false} on:back={backToNotebook}/>
 </section>
 {/if}
-{/if}
 
 <!-- sources: always at the end of the page -->
 <div class="prose">
@@ -378,7 +373,7 @@
 <!-- <svelte:body use:style={"background-color: #FDF6F5;"} /> previous flat background -->
 </div><!-- /tn-page -->
 <svelte:body use:style={pageStyle} />
-<svelte:window on:contextmenu={blockMenu} on:dragstart={blockDrag} on:scroll|passive={checkSkip} />
+<svelte:window on:contextmenu={blockMenu} on:dragstart={blockDrag} />
 <Footer theme={{ logoBg: 'transparent', logoFill: 'transparent', logoInk: '#1E3F5C' }} />
 
 <style>
