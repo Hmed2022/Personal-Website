@@ -35,7 +35,6 @@
       </div>
       <div class="jot" class:ar={$isAr}>
         <span class="tape" aria-hidden="true"></span>
-        <p class="jot-k">{$t('insNoteLabel')}</p>
         <p class="jot-t">{@html $t('endYou')}</p>
       </div>
     </div>

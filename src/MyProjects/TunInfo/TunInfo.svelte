@@ -185,7 +185,7 @@
 </div>
 {/if}
 <!-- ===== your notebook (always shown; Dali's sort nudge sits above it until you've sorted): pick a question, Dali answers and that part opens (one at a time, any order) ===== -->
-<div bind:this={hubEl}><Insight k={$sortedOnce ? 'nbNudge' : 'nbSkip'}/><Notebook items={allRead ? TOPICS : TOPICS.filter((x) => x.id !== 'end')} {read} {open} on:pick={(e) => pick(e.detail)}/></div>
+<div bind:this={hubEl}>{#if $sortedOnce}<Insight k="nbNudge"/>{/if}<Notebook items={allRead ? TOPICS : TOPICS.filter((x) => x.id !== 'end')} {read} {open} on:pick={(e) => pick(e.detail)}/></div>
 
 {#if open === 'dictator'}
 <section class="topic" bind:this={topicEl}>

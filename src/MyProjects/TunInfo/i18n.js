@@ -35,15 +35,15 @@ export const t = derived(lang, (l) => (key, vars) => {
 // pick between two values: $pick(english, arabic)
 export const pick = derived(lang, (l) => (en, ar) => (l === 'ar' && ar != null && ar !== '' ? ar : en));
 
-// "5 dinars" / "5 دينارات", the way it's said in Tunisia
+// "5 dinars" / "5 لاف (دينارات)", "20 ألف (دينار)", the way it's said in Tunisia
 export function dinarsText(v, l) {
 	const n = +v;
 	if (l === 'ar') {
 		if (n === 0.5) return 'نص دينار';
 		if (n === 1) return 'دينار';
 		if (n === 2) return 'زوز دينارات';
-		if (n >= 3 && n <= 10) return `${n} دينارات`;
-		return `${n} دينار`;
+		if (n >= 3 && n <= 10) return `${n} لاف (دينارات)`;
+		return `${n} ألف (دينار)`;
 	}
 	if (n === 0.5) return '½ dinar';
 	return `${n} ${n === 1 ? 'dinar' : 'dinars'}`;

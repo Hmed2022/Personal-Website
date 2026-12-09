@@ -64,7 +64,6 @@
           {#if st.ask}
             <div class="jot" class:ar={$isAr} id={"q-" + st.ask}>
               <span class="tape" aria-hidden="true"></span>
-              <p class="jot-k">{$t('insNoteLabel')}</p>
               <p class="jot-t">{@html $t(st.ask)}</p>
             </div>
           {/if}

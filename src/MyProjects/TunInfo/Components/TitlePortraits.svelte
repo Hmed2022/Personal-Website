@@ -17,20 +17,20 @@
   // TIGHTEN pulls every face towards the centre so the group reads as one crowd.
   const TIGHT_X = 0.72, TIGHT_Y = 0.8, CX = 57;
   const FACES_RAW = [
-    { k: 'hannibal-new', name: 'Hannibal', note: '5 dinars · 2014', nameAr: 'حنبعل', noteAr: '5 دنانير · 2014', top: 20, left: 43, h: 250 },
-    { k: 'hannibal-old', name: 'Hannibal', note: '5 dinars · 1993', nameAr: 'حنبعل', noteAr: '5 دنانير · 1993', top: 1, left: 20, h: 300 },
-    { k: 'amami', name: 'Slaheddine El Amami', note: '5 dinars · 2022', nameAr: 'صلاح الدين العمامي', noteAr: '5 دنانير · 2022', top: 1, left: 94, h: 280 },
+    { k: 'hannibal-new', name: 'Hannibal', note: '5 dinars · 2014', nameAr: 'حنبعل', noteAr: '5 لاف (دينارات) · 2014', top: 20, left: 43, h: 250 },
+    { k: 'hannibal-old', name: 'Hannibal', note: '5 dinars · 1993', nameAr: 'حنبعل', noteAr: '5 لاف (دينارات) · 1993', top: 1, left: 20, h: 300 },
+    { k: 'amami', name: 'Slaheddine El Amami', note: '5 dinars · 2022', nameAr: 'صلاح الدين العمامي', noteAr: '5 لاف (دينارات) · 2022', top: 1, left: 94, h: 280 },
     { k: 'bourguiba-young', name: 'Habib Bourguiba, young', note: 'the first notes, 1958 – 1973', nameAr: 'الحبيب بورقيبة شباب', noteAr: 'الأوراق الأولى، 1958 – 1973', top: 22, left: 74, h: 280 },
-    { k: 'chebbi30', name: 'Abou El Kacem Chebbi', note: '30 dinars · 1997', nameAr: 'أبو القاسم الشابي', noteAr: '30 دينارًا · 1997', top: 20, left: 105, h: 300 },
-    { k: 'nouira', name: 'Hedi Nouira', note: '50 dinars · 2022', nameAr: 'الهادي نويرة', noteAr: '50 دينارًا · 2022', top: 30, left: 10, h: 270 },
-    { k: 'tawhida', name: 'Tawhida Ben Cheikh', note: '10 dinars · 2020', nameAr: 'توحيدة بن الشيخ', noteAr: '10 دنانير · 2020', top: 25, left: 30, h: 250 },
-    { k: 'chebbi10', name: 'Abou El Kacem Chebbi', note: '10 dinars · 2013', nameAr: 'أبو القاسم الشابي', noteAr: '10 دنانير · 2013', top: 20, left: 60, h: 240 },
-    { k: 'khaldoun', name: 'Ibn Khaldoun', note: '10 dinars · 1994', nameAr: 'ابن خلدون', noteAr: '10 دنانير · 1994', top: 40, left: 55, h: 240 },
+    { k: 'chebbi30', name: 'Abou El Kacem Chebbi', note: '30 dinars · 1997', nameAr: 'أبو القاسم الشابي', noteAr: '30 ألف (دينار) · 1997', top: 20, left: 105, h: 300 },
+    { k: 'nouira', name: 'Hedi Nouira', note: '50 dinars · 2022', nameAr: 'الهادي نويرة', noteAr: '50 ألف (دينار) · 2022', top: 30, left: 10, h: 270 },
+    { k: 'tawhida', name: 'Tawhida Ben Cheikh', note: '10 dinars · 2020', nameAr: 'توحيدة بن الشيخ', noteAr: '10 لاف (دينارات) · 2020', top: 25, left: 30, h: 250 },
+    { k: 'chebbi10', name: 'Abou El Kacem Chebbi', note: '10 dinars · 2013', nameAr: 'أبو القاسم الشابي', noteAr: '10 لاف (دينارات) · 2013', top: 20, left: 60, h: 240 },
+    { k: 'khaldoun', name: 'Ibn Khaldoun', note: '10 dinars · 1994', nameAr: 'ابن خلدون', noteAr: '10 لاف (دينارات) · 1994', top: 40, left: 55, h: 240 },
     { k: 'bourguiba-old', name: 'Habib Bourguiba, older', note: 'notes of the 1970s and 80s', nameAr: 'الحبيب بورقيبة كبير في العمر', noteAr: 'أوراق السبعينيات والثمانينيات', top: 30, left: 87, h: 280 },
-    { k: 'elissa', name: 'Elissa (Dido)', note: '10 dinars · 2005', nameAr: 'عليسة (ديدون)', noteAr: '10 دنانير · 2005', top: 50, left: 70, h: 220, base: 0 },
-    { k: 'hached', name: 'Farhat Hached', note: '20 dinars · 2017', nameAr: 'فرحات حشاد', noteAr: '20 دينارًا · 2017', top: 46, left: 40, h: 250, base: 2.5 },
-    { k: 'kheireddine', name: 'Kheireddine Pacha', note: '20 dinars · 2011', nameAr: 'خير الدين باشا', noteAr: '20 دينارًا · 2011', top: 40, left: 15, h: 300, base: 0 },
-    { k: 'rachiq', name: 'Ibn Rachiq', note: '50 dinars · 2011', nameAr: 'ابن رشيق', noteAr: '50 دينارًا · 2011', top: 45, left: 90, h: 250, base: 0 },
+    { k: 'elissa', name: 'Elissa (Dido)', note: '10 dinars · 2005', nameAr: 'عليسة (ديدون)', noteAr: '10 لاف (دينارات) · 2005', top: 50, left: 70, h: 220, base: 0 },
+    { k: 'hached', name: 'Farhat Hached', note: '20 dinars · 2017', nameAr: 'فرحات حشاد', noteAr: '20 ألف (دينار) · 2017', top: 46, left: 40, h: 250, base: 2.5 },
+    { k: 'kheireddine', name: 'Kheireddine Pacha', note: '20 dinars · 2011', nameAr: 'خير الدين باشا', noteAr: '20 ألف (دينار) · 2011', top: 40, left: 15, h: 300, base: 0 },
+    { k: 'rachiq', name: 'Ibn Rachiq', note: '50 dinars · 2011', nameAr: 'ابن رشيق', noteAr: '50 ألف (دينار) · 2011', top: 45, left: 90, h: 250, base: 0 },
   ];
   // The front row (faces with `base`) sits on one flat baseline; `base` is the transparent strip under the drawing, in px.
   const BASELINE = 588, CANVAS_H = 900;
