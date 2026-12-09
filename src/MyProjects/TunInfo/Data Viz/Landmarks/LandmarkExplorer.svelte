@@ -9,9 +9,11 @@
   import { landmarks } from './landmarksMap.js';
   import { CATEGORIES, TAG_COLOR, TAG_ICON, PROPOSED, parseBill, uniqueCount } from './landmarkMeta.js';
   import { t, isAr, money, pick as pickLang } from '../../i18n.js';
-  import { lmAr, cityAr, CATEGORIES_AR, PROPOSED_AR } from './landmarksAr.js';
+  import { lmAr, lmEn, cityAr, CATEGORIES_AR, PROPOSED_AR } from './landmarksAr.js';
   $: catName = (k) => ($isAr ? CATEGORIES_AR[k] : CATEGORIES[k]);
-  $: lmName = (n) => ($isAr ? lmAr(n) : n);
+  $: lmName = (n) => ($isAr ? lmAr(n) : lmEn(n));
+  // in Arabic a count of 1 drops the number ("بلاصة وحدة", not "1 بلاصة وحدة")
+  $: num = (n) => ($isAr && n === 1 ? '' : n);
   $: cityName = (c) => ($isAr ? cityAr(c) : c);
 
   const CARD = import.meta.glob('./cards/*.webp', { eager: true, as: 'url' });
@@ -147,7 +149,7 @@
     {#if hovered}
       <div class="lx-tip" style="left:{tipX}px; top:{tipY}px" aria-hidden="true">
         <b>{$pickLang(hovered.name, hovered.ar)}</b>
-        <span>{hovered.count} {hovered.count === 1 ? $t('lxLandmark') : $t('lxLandmarks')}{#if hovered.list && uniqueCount(hovered.list) < hovered.list.length} · {uniqueCount(hovered.list)} {uniqueCount(hovered.list) === 1 ? $t('lxUnique1') : $t('lxUnique')}{/if}</span>
+        <span>{num(hovered.count)} {hovered.count === 1 ? $t('lxLandmark') : $t('lxLandmarks')}{#if hovered.list && uniqueCount(hovered.list) < hovered.list.length} · {num(uniqueCount(hovered.list))} {uniqueCount(hovered.list) === 1 ? $t('lxUnique1') : $t('lxUnique')}{/if}</span>
       </div>
     {/if}
     </div>
@@ -214,10 +216,10 @@
           </h3>
           {#if selected.count}
             <p class="stats">
-              <span><b>{selected.list.length}</b> {selected.list.length === 1 ? $t('lxLandmark') : $t('lxLandmarks')}</span>
+              <span><b>{num(selected.list.length)}</b> {selected.list.length === 1 ? $t('lxLandmark') : $t('lxLandmarks')}</span>
               <!-- the same place can come back on several notes (sometimes from another angle): show the different places too -->
-              {#if uniqueCount(selected.list) < selected.list.length}<span><b>{uniqueCount(selected.list)}</b> {uniqueCount(selected.list) === 1 ? $t('lxUnique1') : $t('lxUnique')}</span>{/if}
-              <span><b>{selected.cities.length}</b> {selected.cities.length === 1 ? $t('lxCity') : $t('lxCities')}</span>
+              {#if uniqueCount(selected.list) < selected.list.length}<span><b>{num(uniqueCount(selected.list))}</b> {uniqueCount(selected.list) === 1 ? $t('lxUnique1') : $t('lxUnique')}</span>{/if}
+              <span><b>{num(selected.cities.length)}</b> {selected.cities.length === 1 ? $t('lxCity') : $t('lxCities')}</span>
               {#if span}<span>{$t('lxFrom')} <b dir="ltr">{span}</b></span>{/if}
             </p>
             {#if uniqueCount(selected.list) < selected.list.length}<p class="same-hint">{$t('lxSameHint')}</p>{/if}

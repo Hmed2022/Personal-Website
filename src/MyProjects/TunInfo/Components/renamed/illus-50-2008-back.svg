@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1973 945">
+  <!-- 50 dinars 2008, back: Radès bridge and the Enfidha airport terminal, flat style, palette of the note's front -->
+  <rect width="1973" height="945" fill="#F0F7E8"/>
+  <rect x="600" y="40" width="1300" height="865" fill="#D8E8C8"/>
+  <!-- swirl around the oval -->
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="1180" cy="470" rx="640" ry="370" stroke="#CBC1E0" stroke-width="34"/>
+    <ellipse cx="1180" cy="470" rx="600" ry="340" stroke="#9F95AE" stroke-width="10" opacity=".7"/>
+    <path d="M560 300 C 700 120, 1000 70, 1300 90" stroke="#A2C9AF" stroke-width="40"/>
+    <path d="M1820 640 C 1700 820, 1400 880, 1050 860" stroke="#A2C9AF" stroke-width="40"/>
+    <path d="M590 720 C 640 800, 760 850, 900 870" stroke="#A86FB3" stroke-width="14" opacity=".55"/>
+  </g>
+  <!-- the oval vignette -->
+  <ellipse cx="1180" cy="470" rx="560" ry="310" fill="#A2C9AF"/>
+  <clipPath id="ov"><ellipse cx="1180" cy="470" rx="560" ry="310"/></clipPath>
+  <g clip-path="url(#ov)">
+    <!-- left: the cable-stayed bridge over the water -->
+    <path d="M620 300 L1090 300 L1090 800 L620 800 Z" fill="#CBC1E0"/>
+    <path d="M620 300 C 760 330, 900 360, 1090 330 L1090 300 L620 300 Z" fill="#D8E8C8"/>
+    <path d="M640 330 L1150 700 L1110 740 L620 380 Z" fill="#5B5569"/>
+    <rect x="760" y="250" width="26" height="330" fill="#3A3646" transform="rotate(8 773 415)"/>
+    <rect x="960" y="390" width="26" height="320" fill="#3A3646" transform="rotate(8 973 550)"/>
+    <g stroke="#9F95AE" stroke-width="5">
+      <path d="M770 260 L680 380 M770 260 L720 410 M770 260 L840 470 M770 260 L880 500"/>
+      <path d="M975 400 L900 520 M975 400 L940 550 M975 400 L1040 610 M975 400 L1080 650"/>
+    </g>
+    <!-- right: the terminal, a long curved roof with jet bridges -->
+    <path d="M1150 330 L1740 260 L1740 800 L1150 800 Z" fill="#D8E8C8"/>
+    <path d="M1180 360 C 1400 300, 1600 280, 1740 270 L1740 520 C 1560 520, 1380 540, 1200 600 Z" fill="#9F95AE"/>
+    <g fill="#CBC1E0">
+      <rect x="1290" y="360" width="60" height="190"/><rect x="1400" y="340" width="60" height="185"/>
+      <rect x="1510" y="320" width="60" height="185"/><rect x="1620" y="305" width="60" height="180"/>
+    </g>
+    <g fill="#5B5569">
+      <path d="M1230 620 L1330 560 L1345 580 L1250 645 Z"/><path d="M1330 650 L1450 570 L1465 590 L1350 675 Z"/>
+      <path d="M1450 690 L1580 590 L1595 610 L1470 715 Z"/>
+    </g>
+    <path d="M1150 760 C 1350 700, 1550 690, 1740 700 L1740 800 L1150 800 Z" fill="#0FA36F" opacity=".35"/>
+  </g>
+  <!-- dots -->
+  <g fill="none" stroke="#A86FB3" stroke-width="4">
+    <circle cx="900" cy="150" r="9"/><circle cx="980" cy="190" r="9"/><circle cx="1060" cy="140" r="9"/><circle cx="1140" cy="185" r="9"/>
+    <circle cx="1220" cy="150" r="9"/><circle cx="1300" cy="200" r="9"/><circle cx="1380" cy="160" r="9"/>
+    <circle cx="1050" cy="830" r="9"/><circle cx="1130" cy="800" r="9"/><circle cx="1210" cy="835" r="9"/>
+  </g>
+  <!-- text, as bars (like the other drawings) -->
+  <rect x="660" y="70" width="980" height="62" fill="#07432A"/>
+  <rect x="760" y="805" width="760" height="66" fill="#07432A"/>
+  <text x="80" y="160" font-family="Myriad Pro, Helvetica, Arial, sans-serif" font-size="150" fill="#2A4E2C">50</text>
+  <g transform="translate(330 110)" fill="none" stroke="#71939A" stroke-width="6">
+    <circle cx="0" cy="-40" r="10"/><circle cx="-20" cy="-20" r="10"/><circle cx="20" cy="-20" r="10"/><circle cx="-40" cy="0" r="10"/>
+    <circle cx="0" cy="0" r="10"/><circle cx="40" cy="0" r="10"/><circle cx="-20" cy="20" r="10"/><circle cx="20" cy="20" r="10"/><circle cx="0" cy="40" r="10"/>
+  </g>
+  <text x="1700" y="260" font-family="Myriad Pro, Helvetica, Arial, sans-serif" font-size="230" fill="#2A4E2C">50</text>
+  <text x="300" y="880" font-family="Myriad Pro, Helvetica, Arial, sans-serif" font-size="260" fill="none" stroke="#2A4E2C" stroke-width="6">50</text>
+  <g fill="#5B5569"><rect x="1880" y="330" width="40" height="70"/><rect x="1880" y="440" width="40" height="70"/><rect x="1880" y="550" width="40" height="70"/><rect x="1880" y="660" width="40" height="70"/></g>
+</svg>

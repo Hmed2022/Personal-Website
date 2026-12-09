@@ -72,7 +72,7 @@ export const imageData = [
     tools: ["Svelte", "D3"],
     alt: "Animated title of What Can Tunisia's Banknotes Tell You?, with portraits from the notes",
     show: true,
-    featured: false, // the homepage's big "featured" card (only one project should have this)
+    featured: true, // the homepage's big "featured" card (only one project should have this)
     lang: "TN | EN",
     tags: "all,dataviz,story,info,tunisia,svelte,d3,interactive,arabic,culture",
   },
@@ -87,7 +87,7 @@ export const imageData = [
     tools: ["Svelte"],
     alt: "Animation of playing cards being dealt into three piles for the three pile card trick",
     show: true,
-    featured: true,
+    featured: false,
     lang: "EN",
     tags: "all,interactive,svelte,math",
   },

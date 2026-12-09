@@ -8,7 +8,7 @@
   // photos of the real notes (from the PathF links in the timeline data, saved locally)
   import real20a from './eras/real-20-1992.webp';
   import real20b from './eras/real-20-2011.webp';
-  import real50a from './eras/real-50-2008.webp';
+  import real50a from '../Data Viz/Timeline/RealNotes/50-2008-front.jpg';   // the clearer photo (same as the binder)
   import real50b from './eras/real-50-2011.webp';
 
   const NOTE = import.meta.glob('../Data Viz/Timeline/Banknotes/Banknote-*.png', { eager: true, as: 'url' });

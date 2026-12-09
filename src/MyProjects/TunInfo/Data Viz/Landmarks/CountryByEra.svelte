@@ -3,7 +3,7 @@
   // grouped by the era of the note they appeared on and coloured by category.
   import { landmarks } from './landmarksMap.js';
   import { CATEGORIES, TAG_COLOR, TAG_ICON } from './landmarkMeta.js';
-  import { CATEGORIES_AR, lmAr } from './landmarksAr.js';
+  import { CATEGORIES_AR, lmAr, lmEn } from './landmarksAr.js';
   import { t, isAr, money } from '../../i18n.js';
   import { parseBill } from './landmarkMeta.js';
 
@@ -54,14 +54,14 @@
           {#each g.list as l}
             <button type="button" class="sq" class:dim={(hotTag && l.tag !== hotTag) || (hotItem && hotItem !== l)}
                     style="--tc:{TAG_COLOR[l.tag]}" on:pointerenter={() => (hotItem = l)} on:focus={() => (hotItem = l)}
-                    aria-label={`${$isAr ? lmAr(l.landmark) : l.landmark}, ${l.year}`}>
+                    aria-label={`${$isAr ? lmAr(l.landmark) : lmEn(l.landmark)}, ${l.year}`}>
               <img src={icon(l.tag)} alt="" />
             </button>
           {/each}
         </div>
         <p class="readout">
           {#if hotItem && g.list.includes(hotItem)}
-            <b>{$isAr ? lmAr(hotItem.landmark) : hotItem.landmark}</b> · {$money(hotItem.value === '½' ? 0.5 : +hotItem.value)}, {hotItem.year}
+            <b>{$isAr ? lmAr(hotItem.landmark) : lmEn(hotItem.landmark)}</b> · {$money(hotItem.value === '½' ? 0.5 : +hotItem.value)}, {hotItem.year}
           {:else}
             {@html $t(g.blurb, g.vars)}
           {/if}

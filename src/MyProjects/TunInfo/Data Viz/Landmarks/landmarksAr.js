@@ -42,7 +42,7 @@ export const LANDMARK_AR = {
 	'Roman theater': 'المسرح الروماني',
 	'Sidi Bou Saïd Marina': 'مرسى سيدي بوسعيد',
 	'Punic port': 'الميناء البوني',
-	'El Abidine mosque': 'جامع العابدين',
+	'El Abidine mosque': 'جامع مالك بن أنس (المعروف سابقاً باسم جامع العابدين)',
 	'Ancient city of Carthage': 'مدينة قرطاج الأثرية',
 	'Carthaginian ships': 'السفن القرطاجية',
 	'Sadiki College': 'المدرسة الصادقية',
@@ -107,5 +107,11 @@ export const WHY_AR = {
 };
 export const NEVER_AR = 'إحدى الولايات الست التي لم تظهر قط على ورقة نقدية تونسية منذ الاستقلال.';
 
+// English display names for landmarks renamed after the revolution (the data keeps the name printed at the time)
+const LANDMARK_EN = {
+	'Terminal at Zine el Abidine Ben Ali airport': 'Terminal at Zine El Abidine Ben Ali Airport (now Enfidha–Hammamet International Airport)',
+	'El Abidine mosque': 'El Abidine Mosque (now Malik ibn Anas Mosque)',
+};
+export const lmEn = (name) => LANDMARK_EN[(name || '').trim()] || name;
 export const lmAr = (name) => LANDMARK_AR[(name || '').trim()] || name;
 export const cityAr = (c) => CITY_AR[(c || '').trim()] || c;

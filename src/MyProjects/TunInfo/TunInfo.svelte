@@ -33,6 +33,7 @@
     import NoteLifespans from "./Data Viz/Timeline/NoteLifespans.svelte"
     import ChapterNav from "./Components/ChapterNav.svelte"   // (floating chapter menu: removed, the notebook navigates now)
     import Notebook from "./Components/Notebook.svelte"
+    import Renamed from "./Components/Renamed.svelte"
     import STRINGS from "./strings.js"
     import MusicToggle from "./Components/MusicToggle.svelte"   // background song (SoundCloud) with a mute button
     import EraStories from "./Data Viz/Timeline/EraStories.svelte"
@@ -252,6 +253,7 @@
         <ErasChanges/>
     </div>
     <Insight k="insEras" note="insErasNote" lens={['pol']}/>
+    <Renamed/>
 <TopicEnd hasNext={!!nextOf(open)} on:next={() => pick(nextOf(open), true)} on:back={backToNotebook}/>
 </section>
 {/if}

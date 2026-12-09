@@ -14,7 +14,7 @@
   import { landmarks } from './landmarksMap.js';
   import GovernorateCard from './GovernorateCard.svelte';
   import { t, lang, dir, htmlLang, isAr, money, pick } from '../../i18n.js';
-  import { lmAr, cityAr, CATEGORIES_AR, PROPOSED_AR } from './landmarksAr.js';
+  import { lmAr, lmEn, cityAr, CATEGORIES_AR, PROPOSED_AR } from './landmarksAr.js';
   import { parseBill, uniqueCount } from './landmarkMeta.js';
   const billText = (bill, m) => { const b = parseBill(bill); return b.value ? `${m(b.value === '½' ? 0.5 : +b.value)} (${b.year})` : bill; };
 
@@ -344,8 +344,8 @@
     <!-- step 2: neighbours and sea -->
       <g class="labels geo">
         <!-- placed in open sea / open land, clear of Tunisia's border -->
-        <text x={W - 10} y={300} class="sea" style="text-anchor:end">{$t('lmSea')}</text>
-        <text x={W - 10} y={318} class="sea" style="text-anchor:end">{$t('lmSea2')}</text>
+        <text x={W - 10} y={282} class="sea" style="text-anchor:end; direction:ltr">{$t('lmSea')}</text>
+        <text x={W - 10} y={300} class="sea" style="text-anchor:end; direction:ltr">{$t('lmSea2')}</text>
         <text x={52} y={520} class="land">{$t('lmAlgeria')}</text>
         <text x={W - 42} y={H - 70} class="land">{$t('lmLibya')}</text>
       </g>
@@ -404,7 +404,7 @@
           <li>
             <img src={thumb(it.img)} alt="" />
             <span class="txt">
-              <span class="lm">{$isAr ? lmAr(it.landmark) : it.landmark}</span>
+              <span class="lm">{$isAr ? lmAr(it.landmark) : lmEn(it.landmark)}</span>
               <span class="meta">{it.city ? ($isAr ? cityAr(it.city) : it.city) + ' · ' : ''}{billText(it.bill, $money)}</span>
               {#if step === 4 && it.tag}<span class="cat"><img src={TAG_ICON[it.tag]} alt="" style="background:{TAG_COLOR[it.tag]}" />{$isAr ? CATEGORIES_AR[it.tag] : CATEGORIES[it.tag]}</span>{/if}
             </span>
@@ -413,7 +413,7 @@
       </ul>
       {#if active.items.length > 5}
         <div class="more">
-          {#each active.items.slice(4, 16) as it}<img src={thumb(it.img)} alt={$isAr ? lmAr(it.landmark) : it.landmark} title={$isAr ? lmAr(it.landmark) : it.landmark} />{/each}
+          {#each active.items.slice(4, 16) as it}<img src={thumb(it.img)} alt={$isAr ? lmAr(it.landmark) : lmEn(it.landmark)} title={$isAr ? lmAr(it.landmark) : lmEn(it.landmark)} />{/each}
           <span>{$t('lmMore', { n: active.items.length - 4 })}</span>
         </div>
       {/if}
